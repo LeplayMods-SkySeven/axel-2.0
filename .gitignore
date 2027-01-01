@@ -1,0 +1,13 @@
+﻿# Build & packaging outputs
+build/
+dist/
+dist-*/
+.gradle/
+*.log
+downloads/*.exe
+payload.zip
+
+# Local user data & secrets
+.env
+.env.*
+supabase/.temp/

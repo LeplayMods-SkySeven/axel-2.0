@@ -1,0 +1,2025 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f12">
+<meta name="description" content="AXEL 2.0.0 — Minecraft NeoForge 1.21.1 сборка при поддержке Bust MC. Кланы через OPAC, летательные машины Create Aeronautics, шейдер Sildur's Vibrant Lite, личный кабинет со скинами и плащами.">
+<meta property="og:title" content="AXEL 2.0.0 — При поддержке Bust MC">
+<meta property="og:description" content="Регистрация на сайте со своим скином и плащом, единый установщик AXEL-Launcher-Setup.exe, 66 модов, Create Aeronautics и клан «Хмельные вершины».">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/screenshot-1.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d100e'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23c7ef70'%3EA%3C/text%3E%3Ccircle cx='50' cy='15' r='5' fill='%23e8f6ff'/%3E%3C/svg%3E">
+<title>AXEL 2.0.0 — При поддержке Bust MC</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap');
+:root{
+  --bg:#0b0f12;
+  --panel:#131a1f;
+  --panel2:#182127;
+  --text:#f2f6f4;
+  --muted:#9ab0b8;
+  --lime:#c7ef70;
+  --lime2:#8de07a;
+  --lime-dark:#12190c;
+  --ice:#bce8ff;
+  --snow:#f4faff;
+  --gold:#e8b35e;
+  --line:#ffffff16;
+  --line-ice:#bce8ff2c;
+  --ok:#75e89d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 960px 520px at 88% -8%,#6bb8e818,transparent 65%),
+    radial-gradient(ellipse 760px 440px at 10% 10%,#c7ef700e,transparent 62%),
+    var(--bg);
+  color:var(--text);
+  font-family:Manrope,system-ui,-apple-system,Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.wrap{width:min(1200px,calc(100% - 44px));margin:auto}
+
+/* Scroll reveal animations */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Falling snow canvas */
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:18}
+
+/* Header with icicle trim */
+header{
+  position:fixed;z-index:30;top:0;left:0;right:0;
+  background:rgba(10,14,17,.84);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line-ice);
+}
+.header-icicles{
+  position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;opacity:.82;
+  background-repeat:repeat-x;background-size:260px 16px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='16' viewBox='0 0 260 16'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4faff' stop-opacity='.92'/%3E%3Cstop offset='.55' stop-color='%23bfe9ff' stop-opacity='.65'/%3E%3Cstop offset='1' stop-color='%2378c6f2' stop-opacity='.15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h260v2c-8 0-10 11-13 11s-5-11-14-11-11 5-14 5-4-5-13-5-11 13-14 13-5-13-15-13-10 7-12 7-4-7-14-7-9 10-12 10-4-10-13-10-11 14-14 14-5-15-15-15-10 7-12 7-4-7-14-7-9 11-12 11-4-11-13-11-10 8-13 8-4-8-13-8-9 12-12 12-4-12-14-12H0z' fill='url(%23g)'/%3E%3C/svg%3E");
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font:800 22px Unbounded,sans-serif;letter-spacing:3px;display:inline-flex;align-items:center;gap:4px}
+.brand span{color:var(--lime)}
+.brand-hat{width:17px;height:17px;margin-left:-2px;transform:translateY(-9px) rotate(12deg)}
+.navlinks{display:flex;gap:20px;color:#c3d0d4;font-size:13px;font-weight:700}
+.navlinks a{transition:.2s}
+.navlinks a:hover{color:var(--lime)}
+.navright{display:flex;gap:9px;align-items:center}
+
+/* Buttons + Snowcaps & Icicles */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:11px;padding:13px 19px;font-weight:800;font-size:13px;
+  cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;overflow:visible;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:active{transform:translateY(0)}
+.primary{
+  background:linear-gradient(135deg,#dbf98a,#9be26a);
+  color:var(--lime-dark);
+  box-shadow:0 8px 28px #a5e66c28;
+}
+.ghost{
+  border:1px solid var(--line-ice);background:rgba(188,232,255,.07);color:#eef6fa;backdrop-filter:blur(6px);
+}
+.ghost:hover{background:rgba(188,232,255,.14);border-color:#bce8ff60}
+.small{padding:9px 13px;font-size:12px}
+.icon-btn{
+  width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line-ice);
+  background:rgba(188,232,255,.07);color:var(--ice);font-size:15px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:.2s;
+}
+.icon-btn:hover{background:rgba(188,232,255,.16);transform:translateY(-1px)}
+.icon-btn.off{opacity:.45;color:var(--muted)}
+
+.btn-snow::before{
+  content:"";position:absolute;left:-2px;right:-2px;top:-8px;height:15px;pointer-events:none;
+  background-repeat:no-repeat;background-size:100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 180 20'%3E%3Cdefs%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23eaf6ff'/%3E%3Cstop offset='1' stop-color='%23c4e5f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 15C2 7 10 3 20 5c6-5 19-5 27 0 9-4 22-3 30 2 9-6 26-7 38-1 8-4 20-4 28 1 9-5 24-4 31 3 3 2 4 4 4 6-7 2-15-1-22 1-10 3-20-2-30 1-12 3-22-2-34 0-12 2-24-2-36 1-10 2-19-2-28 0-10 2-18-1-26-4z' fill='url(%23sg)'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));
+}
+.btn-snow::after{
+  content:"";position:absolute;left:10px;right:10px;bottom:-11px;height:12px;pointer-events:none;
+  background-repeat:no-repeat;background-size:100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 160 16'%3E%3Cdefs%3E%3ClinearGradient id='ig' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4fbff' stop-opacity='.95'/%3E%3Cstop offset='.55' stop-color='%23a6e0ff' stop-opacity='.82'/%3E%3Cstop offset='1' stop-color='%236cc3f5' stop-opacity='.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0h160v1.5c-6 0-7 8-9 8s-3-8-10-8-8 5-10 5-3-5-11-5-7 13-9.5 13S107 1.5 98 1.5 91 7 89 7s-3-5.5-11-5.5-6 10.5-8.5 10.5S66 1.5 57 1.5 51 6 49 6s-2.5-4.5-11-4.5-7 13.5-9.5 13.5S25 1.5 17 1.5 11 7 9 7 5 1.5 0 1.5z' fill='url(%23ig)'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 2px 3px rgba(105,194,242,.32));
+}
+.btn-snow.small::before{top:-6px;height:12px}
+.btn-snow.small::after{bottom:-8px;height:9px;left:8px;right:8px}
+
+/* Partner badge: При поддержке Bust MC */
+.bust-banner{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 15px;border-radius:999px;
+  background:linear-gradient(120deg,rgba(24,39,31,.92),rgba(17,29,36,.92));
+  border:1px solid rgba(199,239,112,.40);
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
+  font-size:12px;font-weight:800;letter-spacing:.4px;color:#dff2d8;
+  backdrop-filter:blur(8px);
+}
+.bust-banner b{color:var(--lime);font-family:Unbounded,sans-serif;font-size:11.5px;letter-spacing:1px}
+.bust-pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+
+/* Account button when logged in */
+.user-pill{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px 5px 6px;border-radius:999px;
+  background:rgba(22,32,35,.92);border:1px solid rgba(199,239,112,.42);
+  color:#f2f8f5;font-size:12.5px;font-weight:800;cursor:pointer;transition:.2s;
+}
+.user-pill:hover{border-color:var(--lime);transform:translateY(-1px)}
+.user-pill canvas{border-radius:7px;background:#0d1316;image-rendering:pixelated}
+.nav-notif{
+  display:none;min-width:18px;height:18px;padding:0 5px;border-radius:999px;
+  background:#75e89d;color:#0e1b12;font-size:10px;font-weight:900;
+  align-items:center;justify-content:center;box-shadow:0 0 12px #75e89d88;
+}
+.nav-notif.show{display:inline-flex}
+
+/* Standalone Profile Dashboard Window */
+.profile-window{
+  width:min(1020px,calc(100% - 16px));
+  height:min(700px,92vh);
+  background:linear-gradient(155deg,#12191e,#0e1418);
+  border:1px solid var(--line-ice);
+  border-radius:22px;
+  box-shadow:0 36px 120px rgba(0,0,0,.78);
+  display:grid;
+  grid-template-columns:265px 1fr;
+  overflow:hidden;
+  animation:pop .24s cubic-bezier(.2,.8,.2,1);
+}
+.prof-side{
+  background:linear-gradient(180deg,#10171c,#0c1115);
+  border-right:1px solid var(--line);
+  padding:22px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.prof-avatar-card{
+  background:linear-gradient(145deg,#172329,#12191e);
+  border:1px solid var(--line-ice);
+  border-radius:16px;
+  padding:16px;
+  text-align:center;
+}
+.prof-avatar-card canvas{
+  width:72px;height:72px;border-radius:14px;background:#0b1013;
+  border:2px solid rgba(199,239,112,.45);
+  image-rendering:pixelated;
+  margin-bottom:10px;
+}
+.prof-name{font:800 16px Unbounded,sans-serif;color:white;margin:0;word-break:break-word}
+.prof-email{font-size:11.5px;color:var(--muted);margin:4px 0 10px;word-break:break-all}
+.app-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.3px;
+}
+.app-none{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#b9c8cd}
+.app-pending{background:rgba(232,179,94,.16);border:1px solid rgba(232,179,94,.42);color:#f3cb7d}
+.app-approved{background:rgba(117,232,157,.18);border:1px solid rgba(117,232,157,.5);color:#8af2b0;box-shadow:0 0 18px rgba(117,232,157,.18)}
+.app-rejected{background:rgba(222,102,87,.18);border:1px solid rgba(222,102,87,.45);color:#f79a8e}
+.prof-nav{display:grid;gap:6px}
+.prof-nav button{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;padding:11px 13px;border-radius:11px;
+  border:1px solid transparent;background:transparent;
+  color:#b6c6cb;font-size:13px;font-weight:700;cursor:pointer;transition:.18s;text-align:left;
+}
+.prof-nav button:hover{background:rgba(188,232,255,.08);color:white}
+.prof-nav button.active{background:rgba(199,239,112,.14);border-color:rgba(199,239,112,.42);color:var(--lime)}
+.prof-main{
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+}
+.prof-topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:18px 24px;border-bottom:1px solid var(--line);
+}
+.prof-topbar h2{font:700 18px Unbounded,sans-serif;margin:0}
+.prof-body{
+  flex:1;overflow:auto;padding:20px 24px;
+}
+.prof-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.pstat{
+  background:#161f25;border:1px solid var(--line);border-radius:14px;padding:16px;
+}
+.pstat span{display:block;font-size:10.5px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.pstat strong{font:700 15px Unbounded,sans-serif;color:white}
+.pstat.green{background:linear-gradient(145deg,#182a20,#131b20);border-color:rgba(117,232,157,.42)}
+
+/* Approved banner inside profile */
+.approved-banner{
+  padding:16px 18px;border-radius:14px;margin-bottom:14px;
+  background:linear-gradient(125deg,rgba(117,232,157,.18),rgba(199,239,112,.12));
+  border:1px solid rgba(117,232,157,.5);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.approved-banner h4{font:700 14px Unbounded,sans-serif;color:#9df5be;margin:0 0 4px}
+.approved-banner p{margin:0;font-size:12.5px;color:#dff5e7}
+
+/* Chat UI inside application & admin */
+.chat-wrap{
+  display:flex;flex-direction:column;height:360px;
+  background:#0c1216;border:1px solid var(--line-ice);border-radius:14px;overflow:hidden;
+}
+.chat-head{
+  padding:10px 14px;background:#11191f;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;
+}
+.chat-messages{
+  flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;
+}
+.msg{max-width:82%;padding:10px 13px;border-radius:13px;font-size:12.5px;line-height:1.48;white-space:pre-wrap;word-break:break-word}
+.msg-meta{font-size:10px;opacity:.72;margin-bottom:3px;font-weight:700}
+.msg-player{align-self:flex-end;background:rgba(199,239,112,.16);border:1px solid rgba(199,239,112,.38);color:#f1fae2;border-bottom-right-radius:4px}
+.msg-admin{align-self:flex-start;background:#18242b;border:1px solid rgba(188,232,255,.28);color:#e6f2f7;border-bottom-left-radius:4px}
+.msg-system{align-self:center;max-width:94%;background:rgba(117,232,157,.14);border:1px solid rgba(117,232,157,.42);color:#b2f7cb;font-weight:700;text-align:center;font-size:12px}
+.msg-rejected{align-self:center;max-width:94%;background:rgba(222,102,87,.14);border:1px solid rgba(222,102,87,.42);color:#f8b2a8;font-weight:700;text-align:center;font-size:12px}
+.chat-form{
+  display:flex;gap:8px;padding:10px;background:#10171c;border-top:1px solid var(--line);
+}
+.chat-form input{
+  flex:1;padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.15);
+  background:#0a0f12;color:white;outline:none;font-size:12.5px;
+}
+.chat-form input:focus{border-color:var(--lime)}
+.btn-approve{background:linear-gradient(135deg,#7bf0a5,#4ccf7f);color:#0c1e12}
+.btn-reject{background:rgba(222,102,87,.18);border:1px solid rgba(222,102,87,.45);color:#f9a398}
+.app-summary-card{
+  background:#141d23;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:12.5px;color:#d6e3e0;line-height:1.5;
+}
+.admin-mini-chat{
+  max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:6px;
+  padding:8px;background:#080c0f;border:1px solid var(--line);border-radius:9px;margin:8px 0;
+}
+@media(max-width:780px){
+  .profile-window{grid-template-columns:1fr;height:94vh}
+  .prof-side{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .prof-avatar-card{display:flex;align-items:center;gap:10px;padding:8px 12px;text-align:left}
+  .prof-avatar-card canvas{width:42px;height:42px;margin:0}
+  .prof-nav{display:flex;flex-wrap:wrap;gap:4px}
+  .prof-nav button{width:auto;padding:7px 10px;font-size:11.5px}
+  .prof-stats{grid-template-columns:1fr}
+}
+
+/* Hero */
+.hero{
+  min-height:800px;display:flex;align-items:center;position:relative;padding:138px 0 92px;
+  background:
+    linear-gradient(92deg,rgba(9,13,16,.93) 0%,rgba(9,13,16,.66) 46%,rgba(9,13,16,.24) 100%),
+    linear-gradient(0deg,var(--bg) 0%,transparent 34%),
+    linear-gradient(180deg,rgba(125,198,242,.12),transparent 30%),
+    url('assets/screenshot-1.webp') center/cover no-repeat;
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:34px;align-items:end}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--ice);font-size:10.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  padding:7px 13px;border-radius:999px;background:rgba(12,18,21,.72);border:1px solid var(--line-ice);
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+h1,h2,h3,p{margin-top:0}
+h1{font:800 clamp(42px,6.8vw,86px)/.99 Unbounded,sans-serif;margin:22px 0 20px;letter-spacing:-3.5px}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{max-width:590px;color:#d2dce0;font-size:16px;line-height:1.72}
+.lead b{color:white}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.hero-meta{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.meta strong{display:block;font:700 22px Unbounded,sans-serif;color:white}
+.meta span{color:var(--muted);font-size:10.5px;letter-spacing:1px;text-transform:uppercase}
+
+.hero-side-card{
+  position:relative;background:rgba(14,20,24,.82);border:1px solid var(--line-ice);
+  border-radius:18px;padding:22px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.hero-snowman{position:absolute;right:14px;top:-74px;width:74px;height:82px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.side-tag{font:700 10px Unbounded,sans-serif;letter-spacing:2px;color:var(--ice);text-transform:uppercase;margin-bottom:8px}
+.hero-side-card h3{font:700 16px Unbounded,sans-serif;margin:0 0 8px}
+.hero-side-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.side-list{display:grid;gap:8px;margin-top:14px}
+.side-item{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#dbe6e2;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.side-item b{color:var(--lime)}
+
+/* Sections */
+.section{padding:88px 0;position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.kicker{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.kicker.ice{color:var(--ice)}
+.section h2{font:700 clamp(28px,4.4vw,46px)/1.12 Unbounded,sans-serif;letter-spacing:-1.6px;margin:10px 0 0}
+.section-head p{max-width:440px;color:var(--muted);line-height:1.7;margin:0;font-size:14px}
+
+/* Avilix-style 4-step Onboarding */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step4{
+  position:relative;background:linear-gradient(155deg,#172026,#11171b);
+  border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s;
+}
+.step4:hover{transform:translateY(-4px);border-color:rgba(199,239,112,.4)}
+.step4-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(199,239,112,.14);border:1px solid rgba(199,239,112,.38);
+  color:var(--lime);font:800 13px Unbounded,sans-serif;margin-bottom:16px;
+}
+.step4 h3{font:700 15px Unbounded,sans-serif;margin:0 0 8px}
+.step4 p{font-size:12.5px;color:var(--muted);line-height:1.62;margin:0}
+
+/* Features */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{
+  background:linear-gradient(155deg,#172024,#111619);
+  border:1px solid var(--line);border-radius:16px;padding:24px;min-height:205px;transition:.25s;
+}
+.feature:hover{transform:translateY(-3px);border-color:var(--line-ice)}
+.feature.highlight{background:linear-gradient(145deg,#1b2c26,#12191c 62%,#16232a);border-color:rgba(188,232,255,.32)}
+.feature .num{font:700 10.5px Unbounded,sans-serif;color:var(--lime);letter-spacing:2px}
+.feature.highlight .num{color:var(--ice)}
+.feature h3{font:600 17px Unbounded,sans-serif;margin:20px 0 10px;line-height:1.3}
+.feature p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#d8e3de}
+.chip.lime{background:rgba(199,239,112,.12);border-color:rgba(199,239,112,.3);color:var(--lime)}
+.chip.ice{background:rgba(188,232,255,.11);border-color:rgba(188,232,255,.3);color:var(--ice)}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:255px 255px;gap:14px}
+.shot{border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);background:#151c1b;cursor:pointer;padding:0;text-align:left;color:white;display:block}
+.shot:first-child{grid-row:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease;display:block}
+.shot:hover img{transform:scale(1.05)}
+.shot::after{content:"";position:absolute;inset:32% 0 0;background:linear-gradient(transparent,rgba(6,10,12,.88));pointer-events:none}
+.shot-cap{position:absolute;left:15px;right:15px;bottom:14px;z-index:2}
+.shot-clan{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--lime);background:rgba(10,15,16,.72);border:1px solid rgba(199,239,112,.35);border-radius:999px;padding:3px 9px;margin-bottom:6px}
+.shot-cap strong{display:block;font:700 14px Unbounded,sans-serif;line-height:1.25}
+.shot-cap span{display:block;font-size:12px;color:#ccd6d1;margin-top:3px;line-height:1.35}
+.shot:first-child .shot-cap strong{font-size:18px}
+
+/* Screenshot Guide section */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.guide-card{
+  background:linear-gradient(155deg,#162026,#10161a);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  transition:.25s;cursor:pointer;padding:0;text-align:left;color:white;display:flex;flex-direction:column;
+}
+.guide-card:hover{transform:translateY(-4px);border-color:rgba(199,239,112,.45)}
+.guide-card.wide{grid-column:span 2}
+.guide-img-wrap{position:relative;height:210px;background:#0a0e11;overflow:hidden;border-bottom:1px solid var(--line)}
+.guide-card.wide .guide-img-wrap{height:240px}
+.guide-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .45s ease;display:block}
+.guide-card:hover .guide-img-wrap img{transform:scale(1.03)}
+.guide-step-pill{
+  position:absolute;top:11px;left:11px;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(11,16,19,.86);border:1px solid rgba(199,239,112,.45);
+  color:var(--lime);font:800 10px Unbounded,sans-serif;letter-spacing:.6px;
+}
+.guide-body{padding:15px 16px}
+.guide-body h3{font:700 14.5px Unbounded,sans-serif;margin:0 0 6px;color:white}
+.guide-body p{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0}
+@media(max-width:980px){.guide-grid{grid-template-columns:1fr 1fr}.guide-card.wide{grid-column:span 2}}
+@media(max-width:620px){.guide-grid{grid-template-columns:1fr}.guide-card.wide{grid-column:auto}}
+
+/* Specs */
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spec-card{background:linear-gradient(155deg,#161f24,#111619);border:1px solid var(--line);border-radius:18px;padding:26px}
+.spec-card.rec{background:linear-gradient(145deg,#192824,#121a1d 65%,#19222b);border-color:rgba(199,239,112,.34)}
+.spec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.spec-badge{font:700 10px Unbounded,sans-serif;letter-spacing:1.5px;padding:6px 10px;border-radius:999px;background:rgba(188,232,255,.12);color:var(--ice);border:1px solid rgba(188,232,255,.3)}
+.spec-card.rec .spec-badge{background:rgba(199,239,112,.14);color:var(--lime);border-color:rgba(199,239,112,.35)}
+.spec-head h3{font:700 20px Unbounded,sans-serif;margin:0}
+.spec-sub{font-size:12px;color:var(--muted);margin-top:5px}
+.spec-list{display:grid;gap:9px}
+.spec-row{display:flex;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.spec-row span{color:var(--muted)}
+.spec-row b{color:white;text-align:right}
+.spec-note{margin-top:16px;padding:14px 18px;border-radius:13px;background:rgba(188,232,255,.06);border:1px solid var(--line-ice);font-size:13px;color:#d3e0e6;line-height:1.6}
+.spec-note b{color:var(--lime)}
+
+/* Mods */
+.mods-area{background:#12181c;border:1px solid var(--line);border-radius:18px;padding:22px}
+.modbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:13px}
+.search{background:#0b1013;border:1px solid var(--line);color:white;border-radius:10px;padding:11px 14px;min-width:260px;outline:none;font-size:13px}
+.search:focus{border-color:var(--lime)}
+.modcount{color:var(--muted);font-size:12px;font-weight:700}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cat-tab{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c3cfd4;font-size:11.5px;font-weight:700;cursor:pointer;transition:.18s}
+.cat-tab.active{background:rgba(199,239,112,.15);border-color:rgba(199,239,112,.45);color:var(--lime)}
+.modlist{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-height:440px;overflow:auto;padding-right:6px}
+.mod{padding:10px 12px;border:1px solid #ffffff0f;background:#ffffff05;border-radius:10px;display:flex;flex-direction:column;gap:3px;transition:.18s}
+.mod:hover{background:rgba(188,232,255,.07);border-color:var(--line-ice)}
+.mod-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mod-name{font-size:12.5px;font-weight:700;color:#eef3ef}
+.mod-name::before{content:"❄";color:var(--ice);margin-right:7px;font-size:11px}
+.mod-ver{font-size:10px;color:var(--muted);white-space:nowrap}
+.mod-cat{font-size:10px;color:var(--lime);padding-left:18px}
+.empty{color:var(--muted);padding:24px;grid-column:1/-1;text-align:center}
+
+/* Download Banner */
+.download{
+  background:linear-gradient(115deg,#1a2b20,#121c21 56%,#1f2a33);
+  border:1px solid rgba(199,239,112,.38);
+  border-radius:22px;padding:48px 50px 52px;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;overflow:visible;
+}
+.download-snowman{position:absolute;left:-16px;bottom:-14px;width:90px;height:100px;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));z-index:3}
+.download-inner{padding-left:62px}
+.download h2{font:700 clamp(26px,3.8vw,40px)/1.12 Unbounded,sans-serif;margin:10px 0 12px}
+.download p{color:#c9d6d2;margin:0;line-height:1.68;max-width:600px;font-size:13.5px}
+.download p b{color:var(--lime)}
+.download-actions{display:flex;flex-direction:column;align-items:flex-end;gap:14px;position:relative;z-index:2;flex:0 0 auto}
+.dl-sub{font-size:11.5px;color:var(--muted);text-align:right}
+
+.support-strip{
+  margin-top:24px;padding:22px 26px;border-radius:16px;
+  background:rgba(18,24,29,.88);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.support-strip h3{font:700 16px Unbounded,sans-serif;margin:0 0 5px}
+.support-strip p{font-size:13px;color:var(--muted);margin:0}
+.support-strip a.mail{color:var(--ice);font-weight:700}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:34px 0 42px;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.foot-left,.foot-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.foot strong{font:700 18px Unbounded,sans-serif;color:white;letter-spacing:2px}
+.admin-mini-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#8ea1a8;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.admin-mini-btn:hover{border-color:var(--line-ice);color:var(--ice)}
+
+/* Modals */
+.modal-back{position:fixed;z-index:60;inset:0;background:rgba(4,7,9,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-back.show{display:flex}
+.modal{width:min(540px,100%);max-height:92vh;overflow:auto;background:#131a1f;border:1px solid var(--line-ice);border-radius:20px;padding:26px;box-shadow:0 32px 100px rgba(0,0,0,.68);animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+.modal.wide{width:min(760px,100%)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal h2{font:700 21px Unbounded,sans-serif;margin:12px 0 6px}
+.modal p{color:var(--muted);font-size:12.5px;line-height:1.58;margin:0 0 12px}
+.close{background:rgba(255,255,255,.06);color:white;border:1px solid var(--line);width:34px;height:34px;border-radius:9px;font-size:20px;cursor:pointer}
+.tabs{display:flex;background:#0c1114;padding:4px;border-radius:10px;margin:14px 0;gap:4px}
+.tabs button{flex:1;background:none;color:var(--muted);border:0;padding:9px 10px;border-radius:7px;cursor:pointer;font-weight:700;font-size:12px;transition:.15s}
+.tabs button.active{background:#21302a;color:var(--lime)}
+.field{display:block;margin:10px 0;color:#dce5e0;font-size:12px;font-weight:700}
+.field input,.field select,.field textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:#0c1114;color:white;outline:none;font-size:13px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime)}
+.check-row{display:flex;align-items:flex-start;gap:9px;margin:12px 0;font-size:12px;color:#c3d2cf;line-height:1.45}
+.check-row input{margin-top:2px;accent-color:var(--lime)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{width:100%;margin-top:14px}
+.notice{font-size:11.5px!important;color:#9eb3b8!important;background:rgba(188,232,255,.05);border:1px solid rgba(188,232,255,.16);padding:10px 12px;border-radius:10px;margin-top:14px!important;line-height:1.52}
+.notice.warn{background:rgba(232,179,94,.08);border-color:rgba(232,179,94,.3);color:#e4cfa6!important}
+
+/* Skin & Cape uploader grid */
+.cosmetics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.cos-card{background:#0e1418;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.cos-card h4{font:700 13px Unbounded,sans-serif;margin:0 0 10px;color:white}
+.cos-preview{width:100%;height:190px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#19262d,#0a0f12);border-radius:10px;border:1px solid rgba(255,255,255,.08);margin-bottom:10px}
+.cos-preview canvas{image-rendering:pixelated}
+.cos-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.file-btn{position:relative;overflow:hidden;cursor:pointer}
+.file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* Tickets & Admin */
+.ticket-list{display:grid;gap:10px;margin-top:10px}
+.ticket{background:#0c1215;border:1px solid var(--line);border-radius:12px;padding:13px}
+.ticket-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.status-pill{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.status-open{background:rgba(232,179,94,.16);color:var(--gold);border:1px solid rgba(232,179,94,.35)}
+.status-done{background:rgba(124,226,158,.15);color:var(--ok);border:1px solid rgba(124,226,158,.35)}
+.ticket-meta{font-size:11px;color:var(--muted);margin-bottom:6px}
+.ticket-msg{font-size:12.5px;color:#e0e8e4;white-space:pre-wrap;line-height:1.5;margin-bottom:6px}
+.ticket-reply{margin-top:6px;padding:9px 11px;border-radius:8px;background:rgba(199,239,112,.08);border-left:3px solid var(--lime);font-size:12px;color:#e4efda;white-space:pre-wrap}
+.reply-box{width:100%;min-height:60px;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#090d10;color:white;font-size:12px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mailto-fallback{margin-top:10px;display:none;padding:11px;border-radius:9px;background:rgba(209,92,76,.1);border:1px solid rgba(209,92,76,.35);font-size:12px;color:#f3d2cc}
+.mailto-fallback.show{display:block}
+.mailto-fallback a{color:var(--lime);font-weight:800;text-decoration:underline}
+
+/* Lightbox */
+.lightbox-box{width:min(1040px,100%);display:flex;flex-direction:column;gap:12px}
+.lightbox-img-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-ice);background:#080c0d;max-height:76vh;display:flex;align-items:center;justify-content:center}
+.lightbox-img-wrap img{max-width:100%;max-height:76vh;display:block;object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line-ice);background:rgba(9,13,15,.72);color:white;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lb-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#dbe5e1;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,22px);opacity:0;pointer-events:none;background:#d5f483;color:#141a0f;padding:12px 20px;border-radius:10px;font-size:12.5px;font-weight:800;z-index:90;transition:.25s;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){
+  .navlinks{display:none}
+  .hero-grid,.specs-grid{grid-template-columns:1fr}
+  .steps4{grid-template-columns:1fr 1fr}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+  .shot:first-child{grid-row:span 2}
+  .modlist{grid-template-columns:repeat(2,1fr)}
+  .download{flex-direction:column;align-items:flex-start;padding:40px 28px}
+  .download-inner{padding-left:0}
+  .download-snowman{left:auto;right:14px;top:-54px;bottom:auto;width:72px;height:80px}
+  .download-actions{align-items:flex-start}
+}
+@media(max-width:620px){
+  .wrap{width:min(100% - 28px,1200px)}
+  .steps4,.feature-grid,.row2,.cosmetics-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:210px}
+  .shot:first-child{grid-row:auto}
+  .modlist{grid-template-columns:1fr}
+  .section{padding:66px 0}
+  .section-head{display:block}.section-head p{margin-top:12px}
+  .navright .ghost.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">AX<span>E</span>L
+      <svg class="brand-hat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c1-8 7-13 14-12 2 2 3 6 2 10z" fill="#d15c4c"/><ellipse cx="12" cy="17.5" rx="9" ry="2.8" fill="#f4faff"/><circle cx="20" cy="6.5" r="2.7" fill="#f4faff"/></svg>
+    </a>
+    <nav class="navlinks">
+      <a href="#start-guide">Как начать</a>
+      <a href="#guide">Гайд</a>
+      <a href="#about">О сборке</a>
+      <a href="#world">Хмельные вершины</a>
+      <a href="#specs">Характеристики</a>
+      <a href="#mods">Моды (66)</a>
+    </nav>
+    <div class="navright" id="navAuthArea">
+      <button class="icon-btn" id="snowToggle" type="button" title="Включить/выключить снег" onclick="toggleSnow()">❄</button>
+      <button class="btn ghost small hide-sm" type="button" onclick="openSupport('new')">Поддержка</button>
+      <button class="btn ghost small" id="navLoginBtn" type="button" onclick="openAuth('login')">Войти</button>
+      <button class="btn primary small btn-snow" id="navRegBtn" type="button" onclick="openAuth('register')">Регистрация</button>
+      <button class="user-pill" id="navUserPill" type="button" style="display:none" onclick="openCabinet('overview')">
+        <canvas id="navHeadCanvas" width="24" height="24"></canvas>
+        <span id="navUserName">Player</span>
+        <span class="nav-notif" id="navNotif">!</span>
+      </button>
+    </div>
+  </div>
+  <div class="header-icicles" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badges">
+            <div class="eyebrow"><i class="dot"></i> Minecraft 1.21.1 • NeoForge 21.1.268</div>
+            <div class="bust-banner"><i class="bust-pulse"></i> При поддержке <b>Bust MC</b></div>
+          </div>
+          <h1>ТВОЙ МИР.<br><em>ТВОИ ПРАВИЛА.</em></h1>
+          <p class="lead">
+            <b>AXEL 2.0.0</b> — техно-приключенческий сервер с кланами через <b>OPAC</b>, летательными машинами в <b>Create Aeronautics</b>, вшитым шейдером <b>Sildur's Vibrant Lite</b> и личным кабинетом со своим <b>скином и плащом</b>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary btn-snow" id="heroDownloadBtn" href="downloads/AXEL-Launcher-Setup.exe" download>↓ Скачать AXEL Setup (.exe)</a>
+            <button class="btn ghost btn-snow" type="button" onclick="openAuth('register')">Создать аккаунт + скин</button>
+          </div>
+          <div class="hero-meta">
+            <div class="meta"><strong>1.21.1</strong><span>Minecraft</span></div>
+            <div class="meta"><strong>66</strong><span>Модов</span></div>
+            <div class="meta"><strong>Sildur's</strong><span>Шейдер вшит</span></div>
+            <div class="meta"><strong>15м–24ч</strong><span>Ответ по заявке</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-side-card">
+          <svg class="hero-snowman" viewBox="0 0 110 120" aria-hidden="true">
+            <ellipse cx="55" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.35)"/>
+            <circle cx="55" cy="84" r="27" fill="#eef7ff"/>
+            <circle cx="55" cy="48" r="19" fill="#f7fcff"/>
+            <circle cx="55" cy="76" r="2.8" fill="#1e2a2c"/><circle cx="55" cy="86" r="2.8" fill="#1e2a2c"/><circle cx="55" cy="96" r="2.8" fill="#1e2a2c"/>
+            <path d="M36 62c11 6 27 6 38 0l2 7c-13 6-29 6-42 0z" fill="#c7ef70"/>
+            <path d="M62 67l9 20-9 2-6-19z" fill="#9bd248"/>
+            <circle cx="48" cy="44" r="2.5" fill="#162022"/><circle cx="62" cy="44" r="2.5" fill="#162022"/>
+            <path d="M55 47l15 4-15 3z" fill="#f28c38"/>
+            <rect x="35" y="29" width="40" height="5" rx="2.5" fill="#1c272a"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#233135"/>
+            <rect x="42" y="24" width="26" height="4" fill="#c7ef70"/>
+          </svg>
+          <div class="side-tag">❄ Всё готово из коробки</div>
+          <h3>AXEL Launcher Setup</h3>
+          <p>Один установщик <b>AXEL-Launcher-Setup.exe</b> — никаких ошибок про отсутствующий <code>.cfg</code> и не нужна отдельная Java!</p>
+          <div class="side-list">
+            <div class="side-item">✨ <span><b>Sildur's Vibrant Lite</b> уже включён</span></div>
+            <div class="side-item">🏰 <span><b>OPAC</b> — кланы, команды и приваты</span></div>
+            <div class="side-item">🛩️ <span><b>Create Aeronautics</b> — летательные машины</span></div>
+            <div class="side-item">🎨 <span><b>Скин и плащ</b> — прямо при регистрации</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-STEP ONBOARDING (AVILIX-STYLE) -->
+  <section class="section" id="start-guide">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">Быстрый старт</div>
+          <h2>4 ШАГА ДО ИГРЫ</h2>
+        </div>
+        <p>Как у лучших лаунчерных проектов: аккаунт со скином и плащом на сайте, один установщик для ПК и мгновенная синхронизация всех 66 модов.</p>
+      </div>
+      <div class="steps4 reveal">
+        <article class="step4">
+          <div class="step4-num">1</div>
+          <h3>Создай аккаунт</h3>
+          <p>Зарегистрируйся на сайте и сразу загрузи свой скин (64×64) и плащ в личном кабинете.</p>
+        </article>
+        <article class="step4">
+          <div class="step4-num">2</div>
+          <h3>Подай заявку</h3>
+          <p>Изучи правила и отправь заявку на сервер из кабинета — ответим от 15 минут до 24 часов.</p>
+        </article>
+        <article class="step4">
+          <div class="step4-num">3</div>
+          <h3>Установи лаунчер</h3>
+          <p>Скачай единый <b>AXEL-Launcher-Setup.exe</b>: он сам поставит Java 21, ярлык, <code>.mrpack</code> и шейдер Sildur's.</p>
+        </article>
+        <article class="step4">
+          <div class="step4-num">4</div>
+          <h3>Войди в профиль</h3>
+          <p>После регистрации на сайте войди в свой профиль прямо в AXEL Launcher (или импортируй <code>axel-account.json</code>) и заходи в мир!</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT GUIDE -->
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker ice">📸 Наглядный пример</div>
+          <h2>ГАЙД ПО РЕГИСТРАЦИИ<br>И СКАЧИВАНИЮ</h2>
+        </div>
+        <p>Реальные скриншоты: как подать заявку, общаться в чате, получить одобрение и безопасно скачать <b>AXEL-Launcher-Setup.exe</b>. Нажми на фото для увеличения.</p>
+      </div>
+      <div class="guide-grid reveal">
+        <button class="guide-card" type="button" onclick="openGuideBox(0)">
+          <div class="guide-img-wrap"><img src="assets/guide/guide-1.jpg" alt="Пример подачи заявки"><span class="guide-step-pill">ШАГ 1</span></div>
+          <div class="guide-body"><h3>Заполни заявку в профиле</h3><p>Укажи возраст, контакт для связи, выбери планы/клан и напиши пару слов о себе.</p></div>
+        </button>
+        <button class="guide-card" type="button" onclick="openGuideBox(1)">
+          <div class="guide-img-wrap"><img src="assets/guide/guide-2.jpg" alt="Пример ответа в техподдержке"><span class="guide-step-pill">ШАГ 2</span></div>
+          <div class="guide-body"><h3>Техподдержка и ответы</h3><p>Все обращения сохраняются во вкладке «История» — там же отображается ответ администратора.</p></div>
+        </button>
+        <button class="guide-card" type="button" onclick="openGuideBox(2)">
+          <div class="guide-img-wrap"><img src="assets/guide/guide-3.jpg" alt="Пример живого чата по заявке"><span class="guide-step-pill">ШАГ 3</span></div>
+          <div class="guide-body"><h3>Живой чат по заявке</h3><p>Сразу после отправки открывается переписка с администратором прямо внутри окна профиля.</p></div>
+        </button>
+        <button class="guide-card" type="button" onclick="openGuideBox(3)">
+          <div class="guide-img-wrap"><img src="assets/guide/guide-4.jpg" alt="Пример одобренной заявки"><span class="guide-step-pill">ШАГ 4</span></div>
+          <div class="guide-body"><h3>Одобрение заявки</h3><p>После нажатия «Одобрить» в админке у тебя загорается зелёный статус <b>✓ Одобрена</b> и кнопка скачивания.</p></div>
+        </button>
+        <button class="guide-card wide" type="button" onclick="openGuideBox(4)">
+          <div class="guide-img-wrap"><img src="assets/guide/guide-5.jpg" alt="Подсказка по предупреждению браузера"><span class="guide-step-pill">ШАГ 5</span></div>
+          <div class="guide-body"><h3>Если браузер пишет «непроверенный файл»</h3><p>Это стандартное предупреждение Chrome/Edge для новых <code>.exe</code> без платной подписи разработчика. Файл полностью безопасен — нажми «Сохранить» / «Всё равно скачать», затем запусти установщик и войди в свой профиль в лаунчере.</p></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="kicker">❄ Возможности сборки</div>
+          <h2>КЛАНЫ, НЕБО<br>И НАСТОЯЩАЯ ТЕХНИКА</h2>
+        </div>
+        <p>От собственных дирижаблей и автоматических заводов до живого казино с монетной экономикой и голосовым чатом.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <article class="feature highlight"><div class="num">01 / CLANS & OPAC</div><h3>Кланы через OPAC</h3><p>Создавай кланы, приглашай союзников и защищай территории приватами — строй свой город вместе с командой.</p><div class="tags"><span class="chip ice">OPAC</span><span class="chip">FTB Teams</span><span class="chip">FTB Quests</span></div></article>
+        <article class="feature highlight"><div class="num">02 / SKY ENGINEERING</div><h3>Летательные машины</h3><p>Create Aeronautics вместе с Sable позволяет собирать физические дирижабли, самолёты и летающие базы прямо в игре.</p><div class="tags"><span class="chip lime">Create Aeronautics</span><span class="chip">Sable</span></div></article>
+        <article class="feature"><div class="num">03 / FACTORIES & RAILS</div><h3>Механика Create</h3><p>Автоматизация, железные дороги, электричество PowerGrid и промышленные линии зачарований.</p><div class="tags"><span class="chip">Create 6.0</span><span class="chip">Steam 'n' Rails</span><span class="chip">PowerGrid</span></div></article>
+        <article class="feature"><div class="num">04 / VEHICLES & COMBAT</div><h3>Транспорт и арсенал</h3><p>Техника Immersive Vehicles, пушки Create Big Cannons, оружие TaCZ, бронетехника Superb Warfare и дроны.</p><div class="tags"><span class="chip">Immersive Vehicles</span><span class="chip">TaCZ</span><span class="chip">Superb Warfare</span></div></article>
+        <article class="feature"><div class="num">05 / CASINO & ECONOMY</div><h3>Казино и валюта</h3><p>Слоты, Plinko, колесо фортуны, карточные игры и экономика Numismatics — сердце клана «Хмельные вершины».</p><div class="tags"><span class="chip">MineVegas</span><span class="chip">Charta Casino</span><span class="chip">Numismatics</span></div></article>
+        <article class="feature"><div class="num">06 / COZY & SHADERS</div><h3>Уют и шейдеры</h3><p>Встроенный Sildur's Vibrant Lite, Simple Voice Chat, эмоции, виноделие, пивоварение и тёплая кулинария.</p><div class="tags"><span class="chip lime">Sildur's Lite</span><span class="chip">Voice Chat</span><span class="chip">Farmer's Delight</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="world">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker">Визуальный дневник</div><h2>КЛАН «ХМЕЛЬНЫЕ ВЕРШИНЫ»</h2></div>
+        <p>Настоящие кадры с мира AXEL. Нажми на любой скриншот, чтобы открыть его во весь экран.</p>
+      </div>
+      <div class="gallery reveal">
+        <button class="shot" type="button" onclick="openLightbox(0)"><img src="assets/screenshot-1.webp" alt="Клан Хмельные вершины ночь"><div class="shot-cap"><div class="shot-clan">🏰 Клан «Хмельные вершины»</div><strong>Ночной вид на ущелье</strong><span>Огни кварталов клана и сияющий фасад казино.</span></div></button>
+        <button class="shot" type="button" onclick="openLightbox(1)"><img src="assets/screenshot-2.webp" alt="Казино клана днём"><div class="shot-cap"><div class="shot-clan">🏰 Клан «Хмельные вершины»</div><strong>Казино с часовой башней</strong><span>Дневная панорама среди холмов с сакурой.</span></div></button>
+        <button class="shot" type="button" onclick="openLightbox(2)"><img src="assets/screenshot-3.webp" alt="Холл казино"><div class="shot-cap"><div class="shot-clan">🏰 Клан «Хмельные вершины»</div><strong>Главный холл казино</strong><span>Красная дорожка и тёплый свет.</span></div></button>
+        <button class="shot" type="button" onclick="openLightbox(3)"><img src="assets/screenshot-4.webp" alt="Игровой зал"><div class="shot-cap"><div class="shot-clan">🏰 Клан «Хмельные вершины»</div><strong>Игровая зона MineVegas</strong><span>Слоты Jackpot и автоматы Plinko.</span></div></button>
+        <button class="shot" type="button" onclick="openLightbox(4)"><img src="assets/screenshot-5.webp" alt="У камина"><div class="shot-cap"><div class="shot-clan">🏰 Клан «Хмельные вершины»</div><strong>У камина после вылета</strong><span>Колесо фортуны и уютный очаг клана.</span></div></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="section" id="specs">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker ice">❄ С учётом всех 66 модов + Sildur's Lite</div><h2>СИСТЕМНЫЕ ТРЕБОВАНИЯ</h2></div>
+        <p>Рассчитано под полный состав AXEL 2.0.0 с физикой Create Aeronautics, транспортом, оружием и шейдером.</p>
+      </div>
+      <div class="specs-grid reveal">
+        <div class="spec-card">
+          <div class="spec-head"><div><h3>Минимальные</h3><div class="spec-sub">Без шейдеров • 8–10 чанков • ~45–60 FPS</div></div><span class="spec-badge">MIN</span></div>
+          <div class="spec-list">
+            <div class="spec-row"><span>ОС</span><b>Windows 10 (64-bit)</b></div>
+            <div class="spec-row"><span>Процессор</span><b>i5-8400 / Ryzen 5 2600</b></div>
+            <div class="spec-row"><span>ОЗУ</span><b>8 ГБ (в лаунчере: 4–5 ГБ)</b></div>
+            <div class="spec-row"><span>Видеокарта</span><b>GTX 1050 Ti / RX 570 (4 ГБ)</b></div>
+            <div class="spec-row"><span>Диск</span><b>SSD, от 5 ГБ свободно</b></div>
+          </div>
+        </div>
+        <div class="spec-card rec">
+          <div class="spec-head"><div><h3>Рекомендуемые / Макс.</h3><div class="spec-sub">С Sildur's Vibrant Lite • 12–16+ чанков</div></div><span class="spec-badge">MAX</span></div>
+          <div class="spec-list">
+            <div class="spec-row"><span>ОС</span><b>Windows 10 / 11 (64-bit)</b></div>
+            <div class="spec-row"><span>Процессор</span><b>i5-12400F / Ryzen 5 5600+</b></div>
+            <div class="spec-row"><span>ОЗУ</span><b>16–32 ГБ (в лаунчере: 8–10 ГБ)</b></div>
+            <div class="spec-row"><span>Видеокарта</span><b>RTX 3060 / RX 6600 XT (8+ ГБ)</b></div>
+            <div class="spec-row"><span>Диск</span><b>NVMe SSD, от 10 ГБ свободно</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="spec-note reveal"><b>💡 Подсказка:</b> в сборку вшит оптимизационный стек <b>Sodium, Iris, Lithium, FerriteCore, ModernFix, AllTheLeaks</b> и лёгкий шейдер <b>Sildur's Vibrant Lite</b> (можно включать и выключать прямо в лаунчере).</div>
+    </div>
+  </section>
+
+  <!-- MODS -->
+  <section class="section" id="mods">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker">Что внутри</div><h2>СОСТАВ СБОРКИ (66 МОДОВ)</h2></div>
+        <p>Полный список из <b>Axel 2.0.0.mrpack</b> — включая FTB Quests, FTB Teams, FTB Library, Smoke Break и AllTheLeaks.</p>
+      </div>
+      <div class="mods-area reveal">
+        <div class="modbar"><input id="modSearch" class="search" placeholder="⌕  Поиск по названию или .jar..." oninput="renderMods()"><span class="modcount" id="modCount"></span></div>
+        <div class="cat-tabs" id="catTabs"></div>
+        <div class="modlist" id="modList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="download reveal">
+        <svg class="download-snowman" viewBox="0 0 110 120" aria-hidden="true">
+          <ellipse cx="55" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.38)"/>
+          <circle cx="55" cy="84" r="27" fill="#eef7ff"/><circle cx="55" cy="48" r="19" fill="#f7fcff"/>
+          <path d="M32 76L14 63M78 76l18-13" stroke="#6f4e37" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="55" cy="76" r="2.8" fill="#1e2a2c"/><circle cx="55" cy="86" r="2.8" fill="#1e2a2c"/><circle cx="55" cy="96" r="2.8" fill="#1e2a2c"/>
+          <path d="M36 62c11 6 27 6 38 0l2 7c-13 6-29 6-42 0z" fill="#7ec9f2"/>
+          <circle cx="48" cy="44" r="2.4" fill="#162022"/><circle cx="62" cy="44" r="2.4" fill="#162022"/>
+          <path d="M55 47l14 3.5-14 3z" fill="#f28c38"/>
+          <path d="M38 30l4-18h26l4 18z" fill="#2e3f44"/><ellipse cx="55" cy="30" rx="18" ry="4" fill="#41585e"/><path d="M42 15h26l1 3H41z" fill="#c7ef70"/>
+        </svg>
+        <div class="download-inner">
+          <div class="kicker ice">⚡ При поддержке Bust MC • Без ошибки .cfg</div>
+          <h2>СКАЧАЙ ЕДИНЫЙ<br>AXEL SETUP (.EXE)</h2>
+          <p>Установщик <b>AXEL-Launcher-Setup.exe</b> автоматически ставит лаунчер, встроенную Java 21, создаёт ярлык на рабочем столе и включает шейдер <b>Sildur's Vibrant Lite</b>. Время ответа по заявкам — <b>от 15 минут до 24 часов</b>.</p>
+        </div>
+        <div class="download-actions">
+          <a class="btn primary btn-snow" id="ctaDownloadBtn" href="downloads/AXEL-Launcher-Setup.exe" download>↓ Скачать AXEL-Launcher-Setup.exe</a>
+          <span class="dl-sub">Windows 10/11 (64-bit) • ~43 МБ • Java 21 внутри</span>
+        </div>
+      </div>
+
+      <div class="support-strip reveal">
+        <div>
+          <h3>Техподдержка и вопросы</h3>
+          <p>Напиши нам прямо с сайта — все сообщения летят на <a class="mail" href="mailto:leonelvasilev@gmail.com">leonelvasilev@gmail.com</a>.</p>
+        </div>
+        <button class="btn ghost btn-snow" type="button" onclick="openSupport('new')">✉ Написать в техподдержку</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-left">
+      <strong>AXEL</strong>
+      <div class="bust-banner" style="padding:5px 12px"><i class="bust-pulse"></i> При поддержке <b>Bust MC</b></div>
+      <span id="cloudModeBadge" class="chip" style="font-size:10.5px">Демо-режим</span>
+      <span>Axel 2.0.0 • MC 1.21.1</span>
+    </div>
+    <div class="foot-right">
+      <span>Проект не принадлежит Mojang AB • Владелец: <b>Васильев Леонель Алексеевич</b></span>
+      <button class="admin-mini-btn" type="button" onclick="openAdmin()">Админ</button>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL (AVILIX-STYLE) -->
+<div class="modal-back" id="authBack" onclick="if(event.target===this)closeModal('authBack')">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="brand">AX<span>E</span>L</div>
+      <button class="close" type="button" onclick="closeModal('authBack')">×</button>
+    </div>
+    <h2 id="authTitle">Создать аккаунт</h2>
+    <p id="authDesc">Единый профиль для сайта AXEL, скина, плаща и заявки на сервер.</p>
+    <div class="tabs">
+      <button id="tabLogin" type="button" onclick="setAuthMode('login')">Вход</button>
+      <button id="tabRegister" type="button" class="active" onclick="setAuthMode('register')">Регистрация</button>
+    </div>
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <label class="field">Логин / Игровой ник Minecraft
+        <input id="authNick" required minlength="3" maxlength="24" placeholder="Например, Alex">
+      </label>
+      <label class="field" id="authEmailField">Email
+        <input id="authEmail" type="email" placeholder="you@mail.com">
+      </label>
+      <div class="row2">
+        <label class="field">Пароль
+          <input id="authPass" type="password" required minlength="6" placeholder="От 6 символов">
+        </label>
+        <label class="field" id="authConfirmField">Повтори пароль
+          <input id="authConfirm" type="password" minlength="6" placeholder="Ещё раз">
+        </label>
+      </div>
+      <label class="check-row" id="authRulesRow">
+        <input type="checkbox" id="authRules" checked>
+        <span>Согласен с правилами сервера AXEL. Скин и плащ можно загрузить сразу после регистрации.</span>
+      </label>
+      <button class="btn primary btn-snow full" id="authSubmitBtn" type="submit">Создать аккаунт →</button>
+    </form>
+    <p class="notice warn"><b>Демо-режим:</b> аккаунт, солёный SHA-256 хеш пароля, скин и плащ сохраняются в <code>localStorage</code> этого браузера. Для публичного проекта подключи backend (например, Supabase / Authlib-injector). Не используй здесь свой основной пароль.</p>
+  </div>
+</div>
+
+<!-- STANDALONE PROFILE DASHBOARD WINDOW -->
+<div class="modal-back" id="cabBack" onclick="if(event.target===this)closeModal('cabBack')">
+  <div class="profile-window">
+    <aside class="prof-side">
+      <div class="prof-avatar-card">
+        <canvas id="profHeadBig" width="72" height="72"></canvas>
+        <div>
+          <h3 class="prof-name" id="profName">Player</h3>
+          <div class="prof-email" id="profEmail">you@mail.com</div>
+          <span class="app-badge app-none" id="profAppBadge">Заявка не подана</span>
+        </div>
+      </div>
+
+      <nav class="prof-nav">
+        <button id="cabTabOverview" type="button" class="active" onclick="setCabTab('overview')"><span>🏠 Обзор профиля</span></button>
+        <button id="cabTabCos" type="button" onclick="setCabTab('cosmetics')"><span>🎨 Скин и плащ</span></button>
+        <button id="cabTabApp" type="button" onclick="setCabTab('apply')"><span>💬 Заявка и чат</span><span class="nav-notif" id="cabChatDot">!</span></button>
+      </nav>
+
+      <div style="margin-top:auto;display:grid;gap:7px">
+        <button class="btn ghost small" type="button" onclick="exportAccountForLauncher()" style="width:100%" title="Экспорт аккаунта, скина, плаща и статуса заявки для входа в AXEL Launcher">🔑 Профиль для лаунчера</button>
+        <a class="btn primary small" id="profDlBtn" href="downloads/AXEL-Launcher-Setup.exe" download style="width:100%">↓ AXEL Setup (.exe)</a>
+        <button class="btn ghost small" type="button" onclick="logoutUser()" style="width:100%">Выйти из аккаунта</button>
+      </div>
+    </aside>
+
+    <div class="prof-main">
+      <div class="prof-topbar">
+        <h2 id="cabTitle">Личный кабинет</h2>
+        <button class="close" type="button" onclick="closeModal('cabBack')" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="prof-body">
+        <!-- OVERVIEW TAB -->
+        <div id="cabPaneOverview">
+          <div id="approvedHeroBanner"></div>
+          <div class="prof-stats">
+            <div class="pstat" id="statAppCard">
+              <span>Статус заявки</span>
+              <strong id="statAppText">Не подана</strong>
+            </div>
+            <div class="pstat">
+              <span>Клан (OPAC)</span>
+              <strong id="statClanText">Не выбран</strong>
+            </div>
+            <div class="pstat">
+              <span>Внешний вид</span>
+              <strong id="statSkinText">Стандартный скин</strong>
+            </div>
+            <div class="pstat">
+              <span>Сборка</span>
+              <strong>AXEL 2.0.0 • 66 модов</strong>
+            </div>
+          </div>
+          <div class="app-summary-card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+            <div>
+              <b style="color:white">Готов начать?</b><br>
+              Подай заявку во вкладке «Заявка и чат» — можно сразу переписываться с админом. Время ответа: <b>от 15 мин до 24 ч</b>.
+            </div>
+            <button class="btn primary small" type="button" onclick="setCabTab('apply')">Открыть заявку и чат →</button>
+          </div>
+        </div>
+
+        <!-- COSMETICS TAB -->
+        <div id="cabPaneCos" style="display:none">
+          <div class="cosmetics-grid">
+            <div class="cos-card">
+              <h4>Скин персонажа (PNG)</h4>
+              <div class="cos-preview"><canvas id="skinPreview" width="112" height="176"></canvas></div>
+              <label class="check-row" style="justify-content:center;margin:4px 0">
+                <input type="checkbox" id="skinSlimCheck" onchange="toggleSlimSkin(this.checked)">
+                <span>Тонкие руки (Alex / Slim)</span>
+              </label>
+              <div class="cos-actions">
+                <label class="btn primary small file-btn">⬆ Загрузить<input type="file" accept="image/png" onchange="handleSkinUpload(event)"></label>
+                <button class="btn ghost small" type="button" onclick="downloadCosmetic('skin')">↓ PNG</button>
+                <button class="btn ghost small" type="button" onclick="clearCosmetic('skin')">Сбросить</button>
+              </div>
+            </div>
+            <div class="cos-card">
+              <h4>Плащ игрока (PNG)</h4>
+              <div class="cos-preview"><canvas id="capePreview" width="108" height="168"></canvas></div>
+              <p style="font-size:11px;color:var(--muted);margin:6px 0">Формат PNG 64×32 или HD 2:1</p>
+              <div class="cos-actions">
+                <label class="btn primary small file-btn">⬆ Загрузить<input type="file" accept="image/png" onchange="handleCapeUpload(event)"></label>
+                <button class="btn ghost small" type="button" onclick="downloadCosmetic('cape')">↓ PNG</button>
+                <button class="btn ghost small" type="button" onclick="clearCosmetic('cape')">Сбросить</button>
+              </div>
+            </div>
+          </div>
+          <p class="notice">Скачанные PNG можно также загрузить во вкладке <b>«Скин и плащ»</b> внутри AXEL Launcher.</p>
+        </div>
+
+        <!-- APPLICATION & LIVE CHAT TAB -->
+        <div id="cabPaneApp" style="display:none">
+          <div id="appFormWrap">
+            <form onsubmit="submitCabinetApp(event)">
+              <div class="row2">
+                <label class="field">Твой возраст<input id="appAge" placeholder="Например, 17"></label>
+                <label class="field">Discord / Telegram / Email<input id="appContact" required placeholder="@nick или you@mail.com"></label>
+              </div>
+              <label class="field">Планы на сервере
+                <select id="appPlan">
+                  <option>Хочу в клан «Хмельные вершины»</option>
+                  <option>Создам свой клан через OPAC</option>
+                  <option>Буду строить летательные машины (Create Aeronautics)</option>
+                  <option>Пока один, осмотрюсь</option>
+                </select>
+              </label>
+              <label class="field">Коротко о себе (первое сообщение в чат с админом)
+                <textarea id="appAbout" required minlength="6" placeholder="Опыт в Create, любимые моды, во что играешь..."></textarea>
+              </label>
+              <button class="btn primary btn-snow full" id="appSubmitBtn" type="submit">📨 Отправить заявку и открыть чат</button>
+            </form>
+            <p class="notice">Копия заявки уходит на <b>leonelvasilev@gmail.com</b>, а прямо здесь сразу откроется чат с администратором. Время ответа — <b>от 15 минут до 24 часов</b>.</p>
+          </div>
+
+          <div id="appChatWrap" style="display:none">
+            <div id="appChatApproved"></div>
+            <div class="app-summary-card" id="appSummaryCard"></div>
+            <div class="chat-wrap">
+              <div class="chat-head">
+                <span id="chatHeadTitle">💬 Чат по заявке</span>
+                <span class="app-badge app-pending" id="chatStatusBadge">На рассмотрении</span>
+              </div>
+              <div class="chat-messages" id="playerChatMessages"></div>
+              <form class="chat-form" onsubmit="sendPlayerChatMsg(event)">
+                <input id="playerChatInput" placeholder="Напиши сообщение администратору..." maxlength="1000" required>
+                <button class="btn primary small" type="submit">Отправить</button>
+              </form>
+            </div>
+            <p class="notice">Каждое новое сообщение сохраняется в переписке и дублируется на <b>leonelvasilev@gmail.com</b>. Как только администратор одобрит заявку — статус обновится автоматически!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPORT MODAL -->
+<div class="modal-back" id="supportBack" onclick="if(event.target===this)closeModal('supportBack')">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="brand">AX<span>E</span>L <span style="color:var(--ice);font-size:12px;margin-left:6px">SUPPORT</span></div>
+      <button class="close" type="button" onclick="closeModal('supportBack')">×</button>
+    </div>
+    <h2>Техподдержка</h2>
+    <p>Обращения приходят на <b>leonelvasilev@gmail.com</b>.</p>
+    <div class="tabs">
+      <button id="supTabNew" type="button" class="active" onclick="setSupportTab('new')">Новое</button>
+      <button id="supTabHistory" type="button" onclick="setSupportTab('history')">История (<span id="myTicketCount">0</span>)</button>
+    </div>
+    <div id="supPaneNew">
+      <form id="supportForm" onsubmit="submitSupport(event)">
+        <div class="row2">
+          <label class="field">Ник в игре<input id="supNick" required minlength="2" maxlength="24"></label>
+          <label class="field">Контакт<input id="supContact" required minlength="3" placeholder="Email или Discord"></label>
+        </div>
+        <label class="field">Тема
+          <select id="supTopic">
+            <option>Вопрос по заявке</option><option>Проблема с лаунчером</option><option>Баг в сборке</option><option>Скин / плащ</option><option>Другое</option>
+          </select>
+        </label>
+        <label class="field">Сообщение<textarea id="supMsg" required minlength="8"></textarea></label>
+        <button class="btn primary btn-snow full" id="supSubmitBtn" type="submit">✉ Отправить</button>
+      </form>
+      <div class="mailto-fallback" id="mailtoFallback">Автоотправка не прошла. Отправь напрямую: <a id="mailtoLink" href="#">Открыть письмо</a></div>
+    </div>
+    <div id="supPaneHistory" style="display:none"><div class="ticket-list" id="myTicketList"></div></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-back" id="adminBack" onclick="if(event.target===this)closeModal('adminBack')">
+  <div class="modal wide">
+    <div class="modal-top">
+      <div class="brand">AX<span>E</span>L <span style="color:var(--gold);font-size:12px;margin-left:6px">ADMIN</span></div>
+      <button class="close" type="button" onclick="closeModal('adminBack')">×</button>
+    </div>
+    <div id="adminLoginView">
+      <h2>Режим администратора</h2>
+      <form onsubmit="loginAdmin(event)">
+        <label class="field">Пароль администратора<input id="adminPwInput" type="password" required></label>
+        <button class="btn primary full" type="submit">Войти</button>
+      </form>
+      <p class="notice warn">На статическом сайте админка видит тикеты только из <code>localStorage</code> этого браузера. Реальные письма приходят на <b>leonelvasilev@gmail.com</b>.</p>
+    </div>
+    <div id="adminPanelView" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:8px 0">Панель администратора</h2>
+        <button class="btn ghost small" type="button" onclick="logoutAdmin()">Выйти</button>
+      </div>
+      <div class="tabs">
+        <button id="admTabApps" type="button" class="active" onclick="setAdminTab('apps')">📨 Заявки (<span id="admAppCount">0</span>)</button>
+        <button id="admTabTickets" type="button" onclick="setAdminTab('tickets')">✉ Техподдержка (<span id="admTickCount">0</span>)</button>
+      </div>
+      <div id="admPaneApps"><div class="ticket-list" id="adminAppList"></div></div>
+      <div id="admPaneTickets" style="display:none"><div class="ticket-list" id="adminTicketList"></div></div>
+      <p class="notice warn">На статическом сайте заявки и чаты хранятся в <code>localStorage</code> этого браузера (обновляются мгновенно между открытыми вкладками!). Все письма также дублируются на <b>leonelvasilev@gmail.com</b>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="modal-back" id="lightboxBack" onclick="if(event.target===this)closeModal('lightboxBack')">
+  <div class="lightbox-box">
+    <div style="display:flex;justify-content:flex-end"><button class="close" type="button" onclick="closeModal('lightboxBack')">×</button></div>
+    <div class="lightbox-img-wrap">
+      <button class="lb-nav lb-prev" type="button" onclick="stepLightbox(-1)">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-nav lb-next" type="button" onclick="stepLightbox(1)">›</button>
+    </div>
+    <div class="lb-meta"><div><strong id="lbTitle"></strong><br><span id="lbDesc"></span></div><span id="lbCounter"></span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-client.js"></script>
+<script>
+// === CONFIG ===
+// Когда зальёшь AXEL-Launcher-Setup.exe на GitHub Releases — просто замени ссылку ниже:
+const LAUNCHER_SETUP_URL = 'downloads/AXEL-Launcher-Setup.exe';
+const SUPPORT_EMAIL = 'leonelvasilev@gmail.com';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + SUPPORT_EMAIL;
+const ADMIN_SALT = 'AXEL_ADMIN_SALT_2026::';
+const ADMIN_HASH = '40b6031f027fd9d7627e910ab2002a4c5b327c28360264c3b6d8a3de0b1052c2';
+const USERS_KEY = 'axel_users_v3';
+const SESSION_KEY = 'axel_session_v3';
+const APPS_KEY = 'axel_applications_v3';
+const TICKETS_KEY = 'axel_support_tickets_v2';
+
+document.getElementById('heroDownloadBtn').href = LAUNCHER_SETUP_URL;
+document.getElementById('ctaDownloadBtn').href = LAUNCHER_SETUP_URL;
+document.getElementById('profDlBtn').href = LAUNCHER_SETUP_URL;
+
+const SHOTS = [
+  {src:'assets/screenshot-1.webp',title:'Клан «Хмельные вершины» — ночной вид',desc:'Горный городок клана под звёздным небом и сияющий фасад казино.'},
+  {src:'assets/screenshot-2.webp',title:'Казино клана «Хмельные вершины»',desc:'Дневная панорама ущелья с сакурой и часовой башней.'},
+  {src:'assets/screenshot-3.webp',title:'Холл казино «Хмельные вершины»',desc:'Красная дорожка, тёплый свет и вывеска CASINO.'},
+  {src:'assets/screenshot-4.webp',title:'Игровой зал клана «Хмельные вершины»',desc:'Слоты Jackpot, Plinko и неоновая подсветка MineVegas.'},
+  {src:'assets/screenshot-5.webp',title:'У камина в «Хмельных вершинах»',desc:'Колесо фортуны и уютный очаг после вылетов.'}
+];
+
+const CATEGORIES = ['Все','Create и небо','Кланы и мир','Транспорт и война','Казино и экономика','Еда и уют','Оптимизация','Утилиты и ядро'];
+const MODS = [
+  {name:"1 to 1 Nether",ver:"0.1",cat:"Кланы и мир",file:"1-to-1-nether-0.1.jar"},
+  {name:"AllTheLeaks",ver:"2.0.0",cat:"Оптимизация",file:"alltheleaks-2.0.0-1.21.1-neoforge.jar"},
+  {name:"Architectury API",ver:"13.0.12",cat:"Утилиты и ядро",file:"architectury-13.0.12-neoforge.jar"},
+  {name:"Brewin' And Chewin'",ver:"4.5.0",cat:"Еда и уют",file:"BrewinAndChewin-neoforge-4.5.0+1.21.1.jar"},
+  {name:"Carry On",ver:"2.2.8",cat:"Утилиты и ядро",file:"carryon-neoforge-1.21.1-2.2.8.jar"},
+  {name:"CC: Tweaked",ver:"1.123.1",cat:"Утилиты и ядро",file:"cc-tweaked-1.21.1-forge-1.123.1.jar"},
+  {name:"Charta",ver:"1.2.5",cat:"Казино и экономика",file:"charta-neoforge-1.21.1-1.2.5.jar"},
+  {name:"Charta Casino",ver:"1.0.1",cat:"Казино и экономика",file:"charta_casino-neoforge-1.21.1-1.0.1.jar"},
+  {name:"Create: Copycats+",ver:"3.0.11",cat:"Create и небо",file:"copycats-3.0.11+mc.1.21.1-neoforge.jar"},
+  {name:"Create",ver:"6.0.10",cat:"Create и небо",file:"create-1.21.1-6.0.10.jar"},
+  {name:"Create Aeronautics (Bundled)",ver:"1.3.3",cat:"Create и небо",file:"create-aeronautics-bundled-1.21.1-1.3.3.jar"},
+  {name:"Create: Enchantment Industry",ver:"2.5.5",cat:"Create и небо",file:"create-enchantment-industry-2.5.5.jar"},
+  {name:"Create: Structures Arise",ver:"176.49.49",cat:"Кланы и мир",file:"Create-Structures-Arise-1.21.1-NeoForge-176.49.49.jar"},
+  {name:"Create Stuff 'N Additions",ver:"v2.1.5a",cat:"Create и небо",file:"create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar"},
+  {name:"Create Big Cannons",ver:"5.11.7",cat:"Транспорт и война",file:"createbigcannons-5.11.7+mc.1.21.1.jar"},
+  {name:"Create: Contraption Terminals",ver:"1.4.0",cat:"Create и небо",file:"createcontraptionterminals-1.21-1.4.0.jar"},
+  {name:"Create Deco",ver:"2.2.0",cat:"Create и небо",file:"createdeco-2.2.0.jar"},
+  {name:"Create: Dragons Plus",ver:"1.11.10",cat:"Create и небо",file:"CreateDragonsPlus-1.11.10.jar"},
+  {name:"Create: Numismatics",ver:"1.1.0",cat:"Казино и экономика",file:"CreateNumismatics-1.1.0+neoforge-mc1.21.1.jar"},
+  {name:"Curios API",ver:"9.6.1",cat:"Утилиты и ядро",file:"curios-neoforge-9.6.1+1.21.1.jar"},
+  {name:"Drink Beer Refill",ver:"1.4.3",cat:"Еда и уют",file:"drinkbeer-refill-1.21.1-neoforge-1.4.3+neoforge.jar"},
+  {name:"Emotecraft",ver:"2.4.12",cat:"Еда и уют",file:"emotecraft-for-MC1.21.1-2.4.12-neoforge.jar"},
+  {name:"Farmer's Delight",ver:"1.3.4",cat:"Еда и уют",file:"FarmersDelight-1.21.1-1.3.4.jar"},
+  {name:"Farmer's Pizzeria",ver:"1.3.0",cat:"Еда и уют",file:"farmerspizzeria-1.3.0-neoforge-1.21.1.jar"},
+  {name:"Farmer's Respite",ver:"3.0.1",cat:"Еда и уют",file:"farmersrespite-1.21.1-3.0.1.jar"},
+  {name:"Farmer's Structures",ver:"1.0.2",cat:"Кланы и мир",file:"FarmersStructures-1.0.2-1.21.1_neoforge.jar"},
+  {name:"FerriteCore",ver:"7.0.3",cat:"Оптимизация",file:"ferritecore-7.0.3-neoforge.jar"},
+  {name:"FTB Library",ver:"2101.1.41",cat:"Утилиты и ядро",file:"ftb-library-neoforge-2101.1.41.jar"},
+  {name:"FTB Quests",ver:"2101.1.42",cat:"Кланы и мир",file:"ftb-quests-neoforge-2101.1.42-1.21.1.jar"},
+  {name:"FTB Teams",ver:"2101.1.12",cat:"Кланы и мир",file:"ftb-teams-neoforge-2101.1.12.jar"},
+  {name:"Hearth & Harvest",ver:"1.5.2",cat:"Еда и уют",file:"hearthandharvest-1.21.1-1.5.2.jar"},
+  {name:"Immersive Vehicles (MTS)",ver:"25.0.0",cat:"Транспорт и война",file:"Immersive-Vehicles-1.21.1-25.0.0.jar"},
+  {name:"Iris Shaders",ver:"1.8.14-beta.1",cat:"Оптимизация",file:"iris-neoforge-1.8.14-beta.1+mc1.21.1.jar"},
+  {name:"Jade",ver:"15.11.0",cat:"Утилиты и ядро",file:"Jade-1.21.1-NeoForge-15.11.0.jar"},
+  {name:"JEI (Just Enough Items)",ver:"19.76.1.484",cat:"Утилиты и ядро",file:"jei-1.21.1-neoforge-19.76.1.484.jar"},
+  {name:"Kotlin for Forge",ver:"5.14.0",cat:"Утилиты и ядро",file:"kotlinforforge-5.14.0-all.jar"},
+  {name:"[Let's Do] Foundation",ver:"1.1.5",cat:"Утилиты и ядро",file:"letsdo-foundation-neoforge-1.1.5.jar"},
+  {name:"[Let's Do] Vinery",ver:"1.5.7",cat:"Еда и уют",file:"letsdo-vinery-neoforge-1.5.7.jar"},
+  {name:"Lithium",ver:"0.15.4",cat:"Оптимизация",file:"lithium-neoforge-0.15.4+mc1.21.1.jar"},
+  {name:"Mezz Config",ver:"0.7.6",cat:"Утилиты и ядро",file:"mezz_config-1.21.1-neoforge-0.7.6-standalone.jar"},
+  {name:"MineDevice",ver:"1.1.1",cat:"Утилиты и ядро",file:"minedevice-neoforge-1.1.1.jar"},
+  {name:"MineVegas Casino",ver:"1.1.51",cat:"Казино и экономика",file:"minevegas-casino-neoforge-1.21.1-1.1.51.jar"},
+  {name:"ModernFix",ver:"5.29.2",cat:"Оптимизация",file:"modernfix-neoforge-5.29.2+mc1.21.1.jar"},
+  {name:"MTS Official Pack",ver:"V30",cat:"Транспорт и война",file:"MTS Official Pack-1.21.1-V30.jar"},
+  {name:"OAmP (Vehicle Pack)",ver:"V4",cat:"Транспорт и война",file:"OAmP-1.21.1-V4.jar"},
+  {name:"Open Parties and Claims (OPAC)",ver:"0.34.1",cat:"Кланы и мир",file:"open-parties-and-claims-neoforge-1.21.1-0.34.1.jar"},
+  {name:"Patchouli",ver:"93",cat:"Утилиты и ядро",file:"Patchouli-1.21.1-93-NEOFORGE.jar"},
+  {name:"Portable Engine Liquid Fuel",ver:"2.0.0",cat:"Create и небо",file:"portable_engine_liquid_fuel-2.0.0-neoforge-1.21.1.jar"},
+  {name:"PowerGrid",ver:"0.6.2",cat:"Create и небо",file:"powergrid-mc1.21.1-0.6.2.jar"},
+  {name:"Ritchie's Projectile Library",ver:"2.1.2",cat:"Транспорт и война",file:"ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar"},
+  {name:"Sable",ver:"2.0.7",cat:"Create и небо",file:"sable-neoforge-1.21.1-2.0.7.jar"},
+  {name:"SBW: Drone Warfare",ver:"1.0.6",cat:"Транспорт и война",file:"SBW-Drone-Warfare-1.21.1-NeoForge-1.0.6.jar"},
+  {name:"SelfExpression",ver:"2.22a",cat:"Еда и уют",file:"selfexpression-2.22a-neoforge-1.21.1.jar"},
+  {name:"Create: Slice & Dice",ver:"4.3.4",cat:"Create и небо",file:"sliceanddice-4.3.4-neoforge.jar"},
+  {name:"Smoke Break",ver:"2.0.0",cat:"Еда и уют",file:"smoke-break-2.0.0.jar"},
+  {name:"Sodium",ver:"0.8.15",cat:"Оптимизация",file:"sodium-neoforge-0.8.15+mc1.21.1.jar"},
+  {name:"Sophisticated Backpacks",ver:"3.26.28.2310",cat:"Утилиты и ядро",file:"sophisticatedbackpacks-1.21.1-3.26.28.2310.jar"},
+  {name:"Sophisticated Core",ver:"1.5.55.2561",cat:"Утилиты и ядро",file:"sophisticatedcore-1.21.1-1.5.55.2561.jar"},
+  {name:"Create: Steam 'n' Rails",ver:"1.8.2",cat:"Create и небо",file:"Steam_Rails-1.8.2+neoforge-mc1.21.1.jar"},
+  {name:"Superb Warfare",ver:"0.8.9.2",cat:"Транспорт и война",file:"superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar"},
+  {name:"TaCZ (Timeless and Classics Zero)",ver:"1.2.0-hotfix2",cat:"Транспорт и война",file:"tacz-neoforge-1.21.1-1.2.0-hotfix2.jar"},
+  {name:"Tom's Simple Storage",ver:"2.4.2",cat:"Утилиты и ядро",file:"toms_storage-1.21-2.4.2.jar"},
+  {name:"Simple Voice Chat",ver:"2.6.28",cat:"Кланы и мир",file:"voicechat-neoforge-1.21.1-2.6.28.jar"},
+  {name:"WorldEdit",ver:"7.3.8",cat:"Утилиты и ядро",file:"worldedit-mod-7.3.8.jar"},
+  {name:"Xaero's Minimap",ver:"26.6.0",cat:"Кланы и мир",file:"xaerominimap-neoforge-1.21.1-26.6.0.jar"},
+  {name:"Xaero's World Map",ver:"1.47.0",cat:"Кланы и мир",file:"xaeroworldmap-neoforge-1.21.1-1.47.0.jar"}
+];
+
+let activeCat = 'Все', lbIndex = 0, authMode = 'register', adminUnlocked = false;
+const GUIDE_SHOTS = [
+  {src:'assets/guide/guide-1.jpg',title:'Шаг 1 — Заполнение заявки',desc:'Укажи возраст, контакт для связи, планы на сервере и пару слов о себе.'},
+  {src:'assets/guide/guide-2.jpg',title:'Шаг 2 — Техподдержка и ответы',desc:'История обращений и ответы администратора отображаются прямо в окне поддержки.'},
+  {src:'assets/guide/guide-3.jpg',title:'Шаг 3 — Живой чат по заявке',desc:'Переписка с администратором открывается сразу после отправки заявки.'},
+  {src:'assets/guide/guide-4.jpg',title:'Шаг 4 — Одобрение заявки',desc:'После одобрения в профиле появляется зелёный статус ✓ Одобрена и кнопка скачивания лаунчера.'},
+  {src:'assets/guide/guide-5.jpg',title:'Шаг 5 — Безопасное скачивание .exe',desc:'Если браузер показывает предупреждение для непроверенного файла — это нормально для нового установщика. Нажми «Сохранить», запусти AXEL-Launcher-Setup.exe и войди в свой профиль.'}
+];
+let currentBoxList = SHOTS;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let toastT;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),3000)}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+/* SHA-256 */
+async function sha256Hex(str){
+  if(window.crypto&&crypto.subtle&&typeof TextEncoder!=='undefined'){
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  function rr(v,a){return(v>>>a)|(v<<(32-a))}
+  const m=Math.pow,mp=m(2,32);let i,j,res='';const w=[];const bl=str.length*8;
+  const h=[],k=[];let pc=0;const isC={};
+  for(let c=2;pc<64;c++)if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;h[pc]=(m(c,.5)*mp)|0;k[pc++]=(m(c,1/3)*mp)|0}
+  str+='\x80';while(str.length%64-56)str+='\x00';
+  for(i=0;i<str.length;i++){j=str.charCodeAt(i);w[i>>2]|=j<<((3-i)%4)*8}
+  w[w.length]=((bl/mp)|0);w[w.length]=bl;
+  let hh=h.slice(0);
+  for(j=0;j<w.length;){const W=w.slice(j,j+=16),oh=hh;hh=hh.slice(0,8);
+    for(i=0;i<64;i++){const w15=W[i-15],w2=W[i-2],a=hh[0],e=hh[4];
+      const t1=hh[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hh[5])^((~e)&hh[6]))+k[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+W[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      const t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hh[1])^(a&hh[2])^(hh[1]&hh[2]));
+      hh=[(t1+t2)|0].concat(hh);hh[4]=(hh[4]+t1)|0}
+    for(i=0;i<8;i++)hh[i]=(hh[i]+oh[i])|0}
+  for(i=0;i<8;i++)for(j=3;j+1;j--){const b=(hh[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}
+  return res;
+}
+
+/* Bulletproof FormSubmit helper (fixes false "failed to send" on CORS/redirect/file://) */
+async function sendToFormSubmit(fields){
+  // 1) Try standard JSON endpoint first
+  try{
+    const res = await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(fields)
+    });
+    if (res.ok || res.type === 'opaque') return { ok: true, mode: 'json' };
+    const data = await res.json().catch(() => null);
+    if (data && (data.success === true || data.success === 'true' || String(data.message || '').toLowerCase().includes('activat'))) {
+      return { ok: true, mode: 'json' };
+    }
+  } catch {
+    // Fall through to no-cors FormData POST (handles strict CORS / file:// / redirects)
+  }
+  try{
+    const fd = new FormData();
+    Object.entries(fields).forEach(([k, v]) => fd.append(k, String(v)));
+    await fetch('https://formsubmit.co/' + SUPPORT_EMAIL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: fd
+    });
+    return { ok: true, mode: 'no-cors' };
+  } catch {
+    return { ok: false, mode: 'offline' };
+  }
+}
+
+/* Applications & live chat storage */
+function loadApps(){try{return JSON.parse(localStorage.getItem(APPS_KEY)||'[]')}catch{return []}}
+function saveApps(arr){localStorage.setItem(APPS_KEY,JSON.stringify(arr));updateNotifBadges()}
+function getMyApp(){
+  const k = currentKey();
+  if (!k) return null;
+  return loadApps().find(a => a.userKey === k) || null;
+}
+function statusMeta(status){
+  if (status === 'approved') return { cls: 'app-approved', text: '✓ Одобрена', short: 'Одобрена ✓' };
+  if (status === 'rejected') return { cls: 'app-rejected', text: '✕ Отклонена', short: 'Отклонена' };
+  return { cls: 'app-pending', text: '⏱ На рассмотрении', short: 'На рассмотрении' };
+}
+function updateNotifBadges(){
+  const u = currentUser();
+  const app = u ? getMyApp() : null;
+  const unread = app ? (app.unreadForPlayer || 0) : 0;
+  const navDot = document.getElementById('navNotif');
+  const cabDot = document.getElementById('cabChatDot');
+  if (navDot){
+    navDot.textContent = app && app.status === 'approved' && unread > 0 ? '✓' : (unread > 0 ? String(unread) : '!');
+    navDot.classList.toggle('show', unread > 0);
+  }
+  if (cabDot){
+    cabDot.textContent = String(unread);
+    cabDot.classList.toggle('show', unread > 0);
+  }
+  const ac = document.getElementById('admAppCount');
+  const tc = document.getElementById('admTickCount');
+  if (ac) ac.textContent = loadApps().length;
+  if (tc) tc.textContent = loadTickets().length;
+}
+
+/* Accounts & Skin/Cape */
+function getUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY)||'{}')}catch{return {}}}
+function saveUsers(u){localStorage.setItem(USERS_KEY,JSON.stringify(u))}
+function currentKey(){return localStorage.getItem(SESSION_KEY)||''}
+function currentUser(){const k=currentKey();return k?getUsers()[k]||null:null}
+
+function openAuth(mode){setAuthMode(mode);openModal('authBack')}
+function setAuthMode(mode){
+  authMode=mode;const reg=mode==='register';
+  document.getElementById('tabLogin').classList.toggle('active',!reg);
+  document.getElementById('tabRegister').classList.toggle('active',reg);
+  document.getElementById('authTitle').textContent=reg?'Создать аккаунт':'С возвращением';
+  document.getElementById('authEmailField').style.display=reg?'block':'none';
+  document.getElementById('authConfirmField').style.display=reg?'block':'none';
+  document.getElementById('authRulesRow').style.display=reg?'flex':'none';
+  document.getElementById('authEmail').required=reg;
+  document.getElementById('authConfirm').required=reg;
+  document.getElementById('authPass').autocomplete=reg?'new-password':'current-password';
+  document.getElementById('authSubmitBtn').textContent=reg?'Создать аккаунт →':'Войти';
+}
+
+async function submitAuth(e){
+  e.preventDefault();
+  const nick=document.getElementById('authNick').value.trim();
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  const users=getUsers();const key=nick.toLowerCase();
+  const passHash=await sha256Hex('AXEL_USER_SALT::'+pass);
+  if(authMode==='register'){
+    if(!document.getElementById('authRules').checked){toast('Прими правила сервера');return}
+    if(pass!==document.getElementById('authConfirm').value){toast('Пароли не совпадают');return}
+    if(users[key]){toast('Такой ник уже занят');return}
+    users[key]={name:nick,email,passHash,slim:false,skin:'',cape:'',createdAt:new Date().toLocaleDateString('ru-RU')};
+    saveUsers(users);localStorage.setItem(SESSION_KEY,key);
+    closeModal('authBack');updateNavAuth();openCabinet('overview');
+    toast('Добро пожаловать, '+nick+'! Откроем твой личный кабинет.');
+  }else{
+    const u=users[key];
+    if(!u||u.passHash!==passHash){toast('Неверный логин или пароль');return}
+    localStorage.setItem(SESSION_KEY,key);
+    closeModal('authBack');updateNavAuth();openCabinet('overview');
+    toast('С возвращением, '+u.name+'!');
+  }
+}
+
+function logoutUser(){localStorage.removeItem(SESSION_KEY);closeModal('cabBack');updateNavAuth();toast('Выход выполнен')}
+
+function updateNavAuth(){
+  const u=currentUser();
+  document.getElementById('navLoginBtn').style.display=u?'none':'inline-flex';
+  document.getElementById('navRegBtn').style.display=u?'none':'inline-flex';
+  const pill=document.getElementById('navUserPill');
+  pill.style.display=u?'inline-flex':'none';
+  if(u){
+    document.getElementById('navUserName').textContent=u.name;
+    drawHeadMini(document.getElementById('navHeadCanvas'),u.skin,24);
+  }
+  updateNotifBadges();
+}
+
+function openCabinet(tab){
+  const u=currentUser();if(!u){openAuth('register');return}
+  renderProfileState(u);
+  setCabTab(tab||'overview');
+  openModal('cabBack');
+}
+
+function renderProfileState(u){
+  u = u || currentUser();
+  if (!u) return;
+  document.getElementById('profName').textContent = u.name;
+  document.getElementById('profEmail').textContent = u.email || 'Email не указан';
+  drawHeadMini(document.getElementById('profHeadBig'), u.skin, 72);
+  document.getElementById('skinSlimCheck').checked = !!u.slim;
+  drawCosmeticPreviews(u);
+
+  const app = getMyApp();
+  const badge = document.getElementById('profAppBadge');
+  const statCard = document.getElementById('statAppCard');
+  const statText = document.getElementById('statAppText');
+  const statClan = document.getElementById('statClanText');
+  const statSkin = document.getElementById('statSkinText');
+  const heroApproved = document.getElementById('approvedHeroBanner');
+  const chatApproved = document.getElementById('appChatApproved');
+
+  statSkin.textContent = (u.skin ? 'Свой скин' : 'Стандарт') + (u.cape ? ' + плащ' : '');
+
+  if (!app){
+    badge.className = 'app-badge app-none';
+    badge.textContent = 'Заявка не подана';
+    statCard.classList.remove('green');
+    statText.textContent = 'Не подана';
+    statClan.textContent = 'Не выбран';
+    heroApproved.innerHTML = '';
+    chatApproved.innerHTML = '';
+    document.getElementById('appFormWrap').style.display = 'block';
+    document.getElementById('appChatWrap').style.display = 'none';
+  } else {
+    const sm = statusMeta(app.status);
+    badge.className = 'app-badge ' + sm.cls;
+    badge.textContent = sm.text;
+    statText.textContent = sm.short;
+    statClan.textContent = app.plan || 'Уточняется';
+    statCard.classList.toggle('green', app.status === 'approved');
+
+    const bannerHtml = app.status === 'approved'
+      ? `<div class="approved-banner"><div><h4>🎉 Заявка одобрена!</h4><p>Добро пожаловать на <b>AXEL 2.0.0</b>, ${esc(u.name)}! Скачай <b>axel-account.json</b> слева и войди в свой профиль в <b>AXEL Launcher</b>.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost small" type="button" onclick="exportAccountForLauncher()">🔑 Экспорт в лаунчер</button><a class="btn btn-approve small" href="${esc(LAUNCHER_SETUP_URL)}" download>↓ Скачать лаунчер</a></div></div>`
+      : '';
+    heroApproved.innerHTML = bannerHtml;
+    chatApproved.innerHTML = bannerHtml;
+
+    document.getElementById('appFormWrap').style.display = 'none';
+    document.getElementById('appChatWrap').style.display = 'block';
+    document.getElementById('chatHeadTitle').textContent = `💬 Чат по заявке #${app.id}`;
+    const csb = document.getElementById('chatStatusBadge');
+    csb.className = 'app-badge ' + sm.cls;
+    csb.textContent = sm.text;
+    document.getElementById('appSummaryCard').innerHTML =
+      `<b>Заявка #${esc(app.id)}</b> от ${esc(app.createdAt)} • Возраст: <b>${esc(app.age)}</b> • Контакт: <b>${esc(app.contact)}</b><br>Планы: <b>${esc(app.plan)}</b>`;
+    renderPlayerChat(app);
+  }
+  updateNotifBadges();
+}
+
+function setCabTab(t){
+  const map = { overview: 'cabPaneOverview', cosmetics: 'cabPaneCos', apply: 'cabPaneApp' };
+  const btnMap = { overview: 'cabTabOverview', cosmetics: 'cabTabCos', apply: 'cabTabApp' };
+  const titleMap = { overview: 'Обзор профиля', cosmetics: 'Скин и плащ', apply: 'Заявка на сервер и чат' };
+  Object.keys(map).forEach(k => {
+    document.getElementById(map[k]).style.display = k === t ? 'block' : 'none';
+    document.getElementById(btnMap[k]).classList.toggle('active', k === t);
+  });
+  document.getElementById('cabTitle').textContent = titleMap[t] || 'Личный кабинет';
+  if (t === 'cosmetics') drawCosmeticPreviews(currentUser());
+  if (t === 'apply'){
+    const apps = loadApps();
+    const my = apps.find(a => a.userKey === currentKey());
+    if (my && my.unreadForPlayer){
+      my.unreadForPlayer = 0;
+      saveApps(apps);
+    }
+    renderProfileState(currentUser());
+  }
+}
+
+function drawHeadMini(canvas,dataUrl,size){
+  size = size || 24;
+  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,size,size);
+  if(!dataUrl){
+    ctx.fillStyle='#c7ef70';ctx.fillRect(0,0,size,size);
+    ctx.fillStyle='#1d2a24';
+    ctx.fillRect(size*0.22,size*0.38,size*0.16,size*0.16);
+    ctx.fillRect(size*0.62,size*0.38,size*0.16,size*0.16);
+    ctx.fillStyle='#5c8d35';ctx.fillRect(size*0.32,size*0.68,size*0.36,size*0.1);
+    return;
+  }
+  const img=new Image();img.onload=()=>{const u=img.width/64;ctx.drawImage(img,8*u,8*u,8*u,8*u,0,0,size,size);ctx.drawImage(img,40*u,8*u,8*u,8*u,0,0,size,size)};img.src=dataUrl;
+}
+
+function drawCosmeticPreviews(u){
+  const sc=document.getElementById('skinPreview'),sg=sc.getContext('2d');sg.imageSmoothingEnabled=false;sg.clearRect(0,0,sc.width,sc.height);
+  if(!u.skin){
+    sg.fillStyle='#c7ef70';sg.fillRect(36,12,40,40);sg.fillStyle='#1d2c28';sg.fillRect(45,27,7,7);sg.fillRect(60,27,7,7);
+    sg.fillStyle='#4a8ba5';sg.fillRect(36,52,40,60);sg.fillStyle='#36687c';sg.fillRect(16,52,20,56);sg.fillRect(76,52,20,56);
+    sg.fillStyle='#1f2d33';sg.fillRect(36,112,19,56);sg.fillRect(57,112,19,56);
+  }else{
+    const img=new Image();img.onload=()=>{
+      const uu=img.width/64,scS=5,ox=16,oy=8,aw=u.slim?3:4;
+      sg.drawImage(img,8*uu,8*uu,8*uu,8*uu,ox+4*scS,oy,8*scS,8*scS);
+      sg.drawImage(img,40*uu,8*uu,8*uu,8*uu,ox+4*scS,oy,8*scS,8*scS);
+      sg.drawImage(img,20*uu,20*uu,8*uu,12*uu,ox+4*scS,oy+8*scS,8*scS,12*scS);
+      if(img.height>=64)sg.drawImage(img,20*uu,36*uu,8*uu,12*uu,ox+4*scS,oy+8*scS,8*scS,12*scS);
+      sg.drawImage(img,44*uu,20*uu,aw*uu,12*uu,ox+(4-aw)*scS,oy+8*scS,aw*scS,12*scS);
+      if(img.height>=64){sg.drawImage(img,36*uu,52*uu,aw*uu,12*uu,ox+12*scS,oy+8*scS,aw*scS,12*scS)}
+      sg.drawImage(img,4*uu,20*uu,4*uu,12*uu,ox+4*scS,oy+20*scS,4*scS,12*scS);
+      if(img.height>=64){sg.drawImage(img,20*uu,52*uu,4*uu,12*uu,ox+8*scS,oy+20*scS,4*scS,12*scS)}
+    };img.src=u.skin;
+  }
+  const cc=document.getElementById('capePreview'),cg=cc.getContext('2d');cg.imageSmoothingEnabled=false;cg.clearRect(0,0,cc.width,cc.height);
+  if(!u.cape){
+    cg.fillStyle='#19282e';cg.fillRect(14,12,80,144);cg.strokeStyle='#bce8ff55';cg.strokeRect(14,12,80,144);
+    cg.fillStyle='#c7ef70';cg.beginPath();cg.arc(54,84,16,0,Math.PI*2);cg.fill();
+  }else{
+    const img=new Image();img.onload=()=>{const uu=img.width/64;cg.drawImage(img,1*uu,1*uu,10*uu,16*uu,9,8,90,144)};img.src=u.cape;
+  }
+}
+
+function handleSkinUpload(e){
+  const f=e.target.files[0];if(!f)return;
+  if(f.type!=='image/png'){toast('Нужен файл PNG');return}
+  const r=new FileReader();r.onload=()=>{
+    const users=getUsers(),k=currentKey();if(!users[k])return;
+    users[k].skin=r.result;saveUsers(users);drawCosmeticPreviews(users[k]);updateNavAuth();toast('Скин обновлён!');
+  };r.readAsDataURL(f);
+}
+function handleCapeUpload(e){
+  const f=e.target.files[0];if(!f)return;
+  if(f.type!=='image/png'){toast('Нужен файл PNG');return}
+  const r=new FileReader();r.onload=()=>{
+    const users=getUsers(),k=currentKey();if(!users[k])return;
+    users[k].cape=r.result;saveUsers(users);drawCosmeticPreviews(users[k]);toast('Плащ обновлён!');
+  };r.readAsDataURL(f);
+}
+function toggleSlimSkin(v){const users=getUsers(),k=currentKey();if(!users[k])return;users[k].slim=v;saveUsers(users);drawCosmeticPreviews(users[k])}
+function clearCosmetic(type){const users=getUsers(),k=currentKey();if(!users[k])return;users[k][type]='';saveUsers(users);drawCosmeticPreviews(users[k]);updateNavAuth();toast('Сброшено')}
+function downloadCosmetic(type){const u=currentUser();if(!u||!u[type]){toast('Сначала загрузи PNG');return}const a=document.createElement('a');a.href=u[type];a.download=`axel-${u.name}-${type}.png`;a.click()}
+
+async function submitCabinetApp(e){
+  e.preventDefault();const u=currentUser();if(!u)return;
+  const age=document.getElementById('appAge').value.trim()||'не указан';
+  const contact=document.getElementById('appContact').value.trim();
+  const plan=document.getElementById('appPlan').value;
+  const about=document.getElementById('appAbout').value.trim();
+  const btn=document.getElementById('appSubmitBtn');
+  btn.disabled=true;btn.textContent='Отправляем...';
+
+  const now = new Date().toLocaleString('ru-RU');
+  const app = {
+    id: 'APP-' + Date.now().toString(36).toUpperCase().slice(-5),
+    userKey: currentKey(),
+    nick: u.name,
+    age, contact, plan, about,
+    createdAt: now,
+    status: 'pending',
+    unreadForPlayer: 0,
+    messages: [
+      { from: 'player', author: u.name, text: about, at: now }
+    ]
+  };
+
+  const apps = loadApps().filter(a => a.userKey !== app.userKey);
+  apps.unshift(app);
+  saveApps(apps);
+
+  const res = await sendToFormSubmit({
+    _subject: `[AXEL Заявка #${app.id}] ${u.name}`,
+    _template: 'table',
+    _captcha: 'false',
+    ID: app.id,
+    Ник: u.name,
+    Возраст: age,
+    Контакт: contact,
+    Планы: plan,
+    О_себе: about
+  });
+
+  btn.disabled=false;btn.textContent='📨 Отправить заявку и открыть чат';
+  renderProfileState(u);
+  if (res.ok) toast(`Заявка #${app.id} отправлена! Чат с админом открыт.`);
+  else toast(`Заявка #${app.id} создана в чате (почта временно недоступна).`);
+}
+
+function renderPlayerChat(app){
+  const box = document.getElementById('playerChatMessages');
+  if (!box || !app) return;
+  box.innerHTML = (app.messages || []).map(m => {
+    const cls = m.from === 'player' ? 'msg-player'
+      : m.from === 'system' ? 'msg-system'
+      : m.from === 'rejected' ? 'msg-rejected'
+      : 'msg-admin';
+    const showMeta = m.from === 'player' || m.from === 'admin';
+    return `<div class="msg ${cls}">${showMeta ? `<div class="msg-meta">${esc(m.author)} • ${esc(m.at)}</div>` : ''}${esc(m.text)}</div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendPlayerChatMsg(e){
+  e.preventDefault();
+  const inp = document.getElementById('playerChatInput');
+  const text = inp.value.trim();
+  const u = currentUser();
+  if (!text || !u) return;
+  const apps = loadApps();
+  const app = apps.find(a => a.userKey === currentKey());
+  if (!app) return;
+  const now = new Date().toLocaleString('ru-RU');
+  app.messages.push({ from: 'player', author: u.name, text, at: now });
+  saveApps(apps);
+  inp.value = '';
+  renderPlayerChat(app);
+  toast('Сообщение отправлено в чат');
+  sendToFormSubmit({
+    _subject: `[AXEL Чат заявки #${app.id}] от ${u.name}`,
+    _template: 'table',
+    _captcha: 'false',
+    Заявка: app.id,
+    От_игрока: u.name,
+    Сообщение: text
+  });
+}
+
+/* Mods */
+function renderCatTabs(){
+  document.getElementById('catTabs').innerHTML=CATEGORIES.map(c=>{
+    const cnt=c==='Все'?MODS.length:MODS.filter(m=>m.cat===c).length;
+    return `<button type="button" class="cat-tab ${c===activeCat?'active':''}" onclick="activeCat='${esc(c)}';renderCatTabs();renderMods()">${esc(c)} (${cnt})</button>`;
+  }).join('');
+}
+function renderMods(){
+  const q=(document.getElementById('modSearch').value||'').toLowerCase();
+  const found=MODS.filter(m=>(activeCat==='Все'||m.cat===activeCat)&&(!q||(m.name+' '+m.ver+' '+m.cat+' '+m.file).toLowerCase().includes(q)));
+  document.getElementById('modCount').textContent=`Показано: ${found.length} / ${MODS.length}`;
+  document.getElementById('modList').innerHTML=found.length?found.map(m=>`<div class="mod" title="${esc(m.file)}"><div class="mod-top"><span class="mod-name">${esc(m.name)}</span><span class="mod-ver">${esc(m.ver)}</span></div><span class="mod-cat">${esc(m.cat)}</span></div>`).join(''):'<div class="empty">Ничего не найдено</div>';
+}
+
+function exportAccountForLauncher(){
+  const u = currentUser();
+  if (!u) return;
+  const app = getMyApp();
+  const payload = {
+    format: 'axel-account-v1',
+    name: u.name,
+    email: u.email || '',
+    passHash: u.passHash || '',
+    slim: !!u.slim,
+    skin: u.skin || '',
+    cape: u.cape || '',
+    appStatus: app ? app.status : 'none',
+    appId: app ? app.id : '',
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `axel-account-${u.name}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast('Файл профиля скачан! Выбери его на экране входа в AXEL Launcher.');
+}
+
+/* Lightbox (works for both Gallery and Guide) */
+function openLightbox(i){currentBoxList=SHOTS;showLightboxAt(i)}
+function openGuideBox(i){currentBoxList=GUIDE_SHOTS;showLightboxAt(i)}
+function showLightboxAt(i){
+  lbIndex=(i+currentBoxList.length)%currentBoxList.length;
+  const s=currentBoxList[lbIndex];
+  document.getElementById('lbImg').src=s.src;
+  document.getElementById('lbTitle').textContent=s.title;
+  document.getElementById('lbDesc').textContent=s.desc;
+  document.getElementById('lbCounter').textContent=`${lbIndex+1} / ${currentBoxList.length}`;
+  openModal('lightboxBack');
+}
+function stepLightbox(d){showLightboxAt(lbIndex+d)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['authBack','cabBack','supportBack','adminBack','lightboxBack'].forEach(closeModal)}else if(document.getElementById('lightboxBack').classList.contains('show')){if(e.key==='ArrowRight')stepLightbox(1);if(e.key==='ArrowLeft')stepLightbox(-1)}});
+
+/* Support & Admin */
+function loadTickets(){try{return JSON.parse(localStorage.getItem(TICKETS_KEY)||'[]')}catch{return []}}
+function saveTickets(a){localStorage.setItem(TICKETS_KEY,JSON.stringify(a));document.getElementById('myTicketCount').textContent=a.length}
+function openSupport(tab){saveTickets(loadTickets());setSupportTab(tab||'new');openModal('supportBack')}
+function setSupportTab(t){const n=t==='new';document.getElementById('supTabNew').classList.toggle('active',n);document.getElementById('supTabHistory').classList.toggle('active',!n);document.getElementById('supPaneNew').style.display=n?'block':'none';document.getElementById('supPaneHistory').style.display=n?'none':'block';if(!n)renderMyTickets()}
+async function submitSupport(e){
+  e.preventDefault();
+  const nick=document.getElementById('supNick').value.trim(),contact=document.getElementById('supContact').value.trim(),topic=document.getElementById('supTopic').value,msg=document.getElementById('supMsg').value.trim();
+  const btn=document.getElementById('supSubmitBtn');
+  btn.disabled=true;btn.textContent='Отправляем...';
+  const t={id:'AX-'+Date.now().toString(36).toUpperCase().slice(-5),createdAt:new Date().toLocaleString('ru-RU'),nick,contact,topic,msg,status:'open',reply:''};
+  const res = await sendToFormSubmit({
+    _subject:`[AXEL Поддержка #${t.id}] ${topic} — ${nick}`,
+    _template:'table',_captcha:'false',ID:t.id,Ник:nick,Контакт:contact,Тема:topic,Сообщение:msg
+  });
+  btn.disabled=false;btn.textContent='✉ Отправить';
+  const list=loadTickets();list.unshift(t);saveTickets(list);
+  document.getElementById('mailtoFallback').classList.remove('show');
+  if(res.ok){
+    toast(`Обращение #${t.id} отправлено!`);
+    document.getElementById('supportForm').reset();
+    setSupportTab('history');
+  }else{
+    document.getElementById('mailtoLink').href=`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('[AXEL] '+topic)}&body=${encodeURIComponent(msg)}`;
+    document.getElementById('mailtoFallback').classList.add('show');
+  }
+}
+function renderMyTickets(){
+  const list=loadTickets();document.getElementById('myTicketList').innerHTML=list.length?list.map(t=>`<div class="ticket"><div class="ticket-head"><b>#${esc(t.id)} — ${esc(t.topic)}</b><span class="status-pill ${t.status==='done'?'status-done':'status-open'}">${t.status==='done'?'Есть ответ':'Открыто'}</span></div><div class="ticket-meta">${esc(t.createdAt)}</div><div class="ticket-msg">${esc(t.msg)}</div>${t.reply?`<div class="ticket-reply"><b>Ответ:</b>\n${esc(t.reply)}</div>`:''}</div>`).join(''):'<div class="empty">Пусто</div>';
+}
+function openAdmin(){
+  document.getElementById('adminLoginView').style.display=adminUnlocked?'none':'block';
+  document.getElementById('adminPanelView').style.display=adminUnlocked?'block':'none';
+  if(adminUnlocked){updateNotifBadges();setAdminTab('apps');}
+  openModal('adminBack');
+}
+function setAdminTab(t){
+  const isApps = t === 'apps';
+  document.getElementById('admTabApps').classList.toggle('active', isApps);
+  document.getElementById('admTabTickets').classList.toggle('active', !isApps);
+  document.getElementById('admPaneApps').style.display = isApps ? 'block' : 'none';
+  document.getElementById('admPaneTickets').style.display = isApps ? 'none' : 'block';
+  if (isApps) renderAdminApps(); else renderAdminTickets();
+}
+async function loginAdmin(e){e.preventDefault();const h=await sha256Hex(ADMIN_SALT+document.getElementById('adminPwInput').value);if(h!==ADMIN_HASH){toast('Неверный пароль');return}adminUnlocked=true;openAdmin();toast('Режим администратора включён')}
+function logoutAdmin(){adminUnlocked=false;closeModal('adminBack')}
+
+function renderAdminApps(){
+  const apps = loadApps();
+  document.getElementById('admAppCount').textContent = apps.length;
+  const box = document.getElementById('adminAppList');
+  if (!apps.length){ box.innerHTML = '<div class="empty">Заявок пока нет.</div>'; return; }
+  box.innerHTML = apps.map(a => {
+    const sm = statusMeta(a.status);
+    const msgsHtml = (a.messages || []).map(m => {
+      const cls = m.from === 'player' ? 'msg-player' : m.from === 'system' ? 'msg-system' : m.from === 'rejected' ? 'msg-rejected' : 'msg-admin';
+      return `<div class="msg ${cls}" style="font-size:11.5px;padding:7px 10px">${m.from==='player'||m.from==='admin'?`<div class="msg-meta">${esc(m.author)} • ${esc(m.at)}</div>`:''}${esc(m.text)}</div>`;
+    }).join('');
+    return `<div class="ticket">
+      <div class="ticket-head">
+        <b>#${esc(a.id)} — ${esc(a.nick)}</b>
+        <span class="app-badge ${sm.cls}">${sm.text}</span>
+      </div>
+      <div class="ticket-meta">${esc(a.createdAt)} • Возраст: <b>${esc(a.age)}</b> • Контакт: <b>${esc(a.contact)}</b> • Планы: <b>${esc(a.plan)}</b></div>
+      <div class="admin-actions" style="margin-bottom:8px">
+        <button class="btn btn-approve small" type="button" onclick="setAppStatus('${esc(a.id)}','approved')">✓ Одобрить заявку</button>
+        <button class="btn btn-reject small" type="button" onclick="setAppStatus('${esc(a.id)}','rejected')">✕ Отклонить</button>
+        <button class="btn ghost small" type="button" onclick="setAppStatus('${esc(a.id)}','pending')">↺ На рассмотрение</button>
+        <button class="btn ghost small" type="button" onclick="deleteApp('${esc(a.id)}')">Удалить</button>
+      </div>
+      <div class="admin-mini-chat">${msgsHtml}</div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="adm-msg-${esc(a.id)}" placeholder="Ответить игроку в чат..." style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#090d10;color:white;font-size:12px">
+        <button class="btn primary small" type="button" onclick="sendAdminChatMsg('${esc(a.id)}')">Отправить в чат</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setAppStatus(id, status){
+  const apps = loadApps();
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  a.status = status;
+  const now = new Date().toLocaleString('ru-RU');
+  if (status === 'approved'){
+    a.messages.push({
+      from: 'system', author: 'Система',
+      text: '🎉 Твоя заявка одобрена! Добро пожаловать на AXEL 2.0.0 — скачивай AXEL-Launcher-Setup.exe и заходи в игру!',
+      at: now
+    });
+    a.unreadForPlayer = (a.unreadForPlayer || 0) + 1;
+    toast(`Заявка #${id} (${a.nick}) ОДОБРЕНА!`);
+  } else if (status === 'rejected'){
+    a.messages.push({
+      from: 'rejected', author: 'Система',
+      text: 'К сожалению, заявка отклонена. Можешь уточнить детали прямо в этом чате.',
+      at: now
+    });
+    a.unreadForPlayer = (a.unreadForPlayer || 0) + 1;
+    toast(`Заявка #${id} отклонена`);
+  } else {
+    toast(`Заявка #${id} возвращена на рассмотрение`);
+  }
+  saveApps(apps);
+  renderAdminApps();
+  if (currentKey() === a.userKey) renderProfileState(currentUser());
+}
+
+function sendAdminChatMsg(id){
+  const inp = document.getElementById('adm-msg-' + id);
+  const text = (inp ? inp.value : '').trim();
+  if (!text){ toast('Введи сообщение'); return; }
+  const apps = loadApps();
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  a.messages.push({ from: 'admin', author: 'Администратор', text, at: new Date().toLocaleString('ru-RU') });
+  a.unreadForPlayer = (a.unreadForPlayer || 0) + 1;
+  saveApps(apps);
+  renderAdminApps();
+  if (currentKey() === a.userKey) renderProfileState(currentUser());
+  toast(`Ответ отправлен игроку ${a.nick}`);
+}
+
+function deleteApp(id){
+  saveApps(loadApps().filter(x => x.id !== id));
+  renderAdminApps();
+  if (currentUser()) renderProfileState(currentUser());
+  toast(`Заявка #${id} удалена`);
+}
+
+function renderAdminTickets(){
+  const list=loadTickets();document.getElementById('adminTicketList').innerHTML=list.length?list.map(t=>`<div class="ticket"><div class="ticket-head"><b>#${esc(t.id)} — ${esc(t.nick)} (${esc(t.contact)})</b><span class="status-pill ${t.status==='done'?'status-done':'status-open'}">${t.status==='done'?'С ответом':'Открыто'}</span></div><div class="ticket-msg">${esc(t.msg)}</div><textarea class="reply-box" id="rp-${esc(t.id)}">${esc(t.reply||'')}</textarea><div class="admin-actions"><button class="btn primary small" onclick="saveReply('${esc(t.id)}')">Ответить</button><button class="btn ghost small" onclick="delTicket('${esc(t.id)}')">Удалить</button></div></div>`).join(''):'<div class="empty">Тикетов пока нет</div>';
+}
+function saveReply(id){const l=loadTickets(),t=l.find(x=>x.id===id);if(!t)return;t.reply=document.getElementById('rp-'+id).value.trim();t.status='done';saveTickets(l);renderAdminTickets();toast('Ответ сохранён')}
+function delTicket(id){saveTickets(loadTickets().filter(x=>x.id!==id));renderAdminTickets()}
+
+/* Live real-time sync across tabs when Admin approves or replies */
+window.addEventListener('storage', () => {
+  updateNotifBadges();
+  if (currentUser() && document.getElementById('cabBack').classList.contains('show')) renderProfileState(currentUser());
+  if (adminUnlocked && document.getElementById('adminBack').classList.contains('show')) renderAdminApps();
+});
+
+/* Optional Supabase Cloud bridge (activates automatically when supabase-config.js is filled!) */
+let CLOUD_ON = false;
+async function syncCloudBadge(){
+  const el = document.getElementById('cloudModeBadge');
+  if (!el) return;
+  if (CLOUD_ON){
+    el.textContent = '● Supabase LIVE';
+    el.className = 'chip lime';
+  } else {
+    el.textContent = 'Локальный демо-режим';
+    el.className = 'chip';
+  }
+}
+
+async function bootCloud(){
+  if (!window.AxelCloud || !window.AxelCloud.isConfigured()) { syncCloudBadge(); return; }
+  try {
+    CLOUD_ON = await window.AxelCloud.init(async (event) => {
+      await refreshCloudUi(event);
+    });
+    syncCloudBadge();
+    if (CLOUD_ON) await refreshCloudUi('init');
+  } catch (e) {
+    console.warn('Supabase init skipped:', e);
+    syncCloudBadge();
+  }
+}
+
+async function refreshCloudUi(){
+  if (!CLOUD_ON) return;
+  const p = window.AxelCloud.getProfile();
+  if (p){
+    const users = getUsers();
+    const key = p.username.toLowerCase();
+    users[key] = {
+      name: p.username,
+      email: p.email || '',
+      passHash: 'SUPABASE_AUTH',
+      slim: !!p.slim_skin,
+      skin: p.skin_url || '',
+      cape: p.cape_url || '',
+      role: p.role,
+      createdAt: new Date(p.created_at).toLocaleDateString('ru-RU')
+    };
+    saveUsers(users);
+    localStorage.setItem(SESSION_KEY, key);
+
+    if (window.AxelCloud.isAdmin()){
+      adminUnlocked = true;
+      const allApps = await window.AxelCloud.fetchAllApplications();
+      saveApps(allApps);
+      if (document.getElementById('adminBack').classList.contains('show')) renderAdminApps();
+      const tickets = await window.AxelCloud.fetchTickets();
+      saveTickets(tickets);
+      if (document.getElementById('adminBack').classList.contains('show')) renderAdminTickets();
+    } else {
+      const myApp = await window.AxelCloud.fetchMyApplication();
+      if (myApp) saveApps([myApp]);
+    }
+    updateNavAuth();
+    if (document.getElementById('cabBack').classList.contains('show')) renderProfileState(currentUser());
+  }
+}
+
+// Wrap existing auth/app/chat/cosmetic/admin actions transparently when CLOUD_ON = true
+const _origSubmitAuth = submitAuth;
+submitAuth = async function(e){
+  if (!CLOUD_ON) return _origSubmitAuth(e);
+  e.preventDefault();
+  const nick = document.getElementById('authNick').value.trim();
+  const email = document.getElementById('authEmail').value.trim();
+  const pass = document.getElementById('authPass').value;
+  try {
+    if (authMode === 'register'){
+      if (!document.getElementById('authRules').checked){ toast('Прими правила сервера'); return; }
+      if (pass !== document.getElementById('authConfirm').value){ toast('Пароли не совпадают'); return; }
+      const data = await window.AxelCloud.signUp(nick, email, pass);
+      if (!data.session){
+        closeModal('authBack');
+        toast('Аккаунт создан! Подтверди email в письме от Supabase.');
+        return;
+      }
+      await refreshCloudUi();
+      closeModal('authBack');
+      openCabinet('overview');
+      toast('Добро пожаловать в AXEL Cloud, ' + nick + '!');
+    } else {
+      await window.AxelCloud.signIn(email || nick, pass);
+      await refreshCloudUi();
+      closeModal('authBack');
+      openCabinet('overview');
+      toast('Вход выполнен через Supabase!');
+    }
+  } catch (err) {
+    toast(err.message || 'Ошибка авторизации Supabase');
+  }
+};
+
+const _origLogoutUser = logoutUser;
+logoutUser = async function(){
+  if (CLOUD_ON) await window.AxelCloud.signOut();
+  return _origLogoutUser();
+};
+
+const _origSubmitApp = submitCabinetApp;
+submitCabinetApp = async function(e){
+  if (!CLOUD_ON) return _origSubmitApp(e);
+  e.preventDefault();
+  const u = currentUser(); if (!u) return;
+  const age = document.getElementById('appAge').value.trim() || 'не указан';
+  const contact = document.getElementById('appContact').value.trim();
+  const plan = document.getElementById('appPlan').value;
+  const about = document.getElementById('appAbout').value.trim();
+  try {
+    const app = await window.AxelCloud.submitApplication({ age, contact, plan, about });
+    saveApps([app]);
+    renderProfileState(u);
+    sendToFormSubmit({ _subject: `[AXEL Заявка #${app.id}] ${u.name}`, _template: 'table', _captcha: 'false', Ник: u.name, Возраст: age, Контакт: contact, Планы: plan, О_себе: about });
+    toast('Заявка сохранена в Supabase! Чат открыт.');
+  } catch (err) {
+    toast(err.message || 'Ошибка отправки заявки');
+  }
+};
+
+const _origSendPlayerChat = sendPlayerChatMsg;
+sendPlayerChatMsg = async function(e){
+  if (!CLOUD_ON) return _origSendPlayerChat(e);
+  e.preventDefault();
+  const inp = document.getElementById('playerChatInput');
+  const text = inp.value.trim(); if (!text) return;
+  const app = getMyApp(); if (!app || !app.uuid) return;
+  try {
+    await window.AxelCloud.sendMessage(app.uuid, 'player', text);
+    inp.value = '';
+    await refreshCloudUi();
+  } catch (err) { toast(err.message || 'Ошибка отправки'); }
+};
+
+const _origSkinUpload = handleSkinUpload;
+handleSkinUpload = async function(e){
+  if (!CLOUD_ON) return _origSkinUpload(e);
+  const f = e.target.files[0]; if (!f || f.type !== 'image/png'){ toast('Нужен PNG'); return; }
+  try {
+    await window.AxelCloud.uploadCosmetic('skin', f);
+    await refreshCloudUi();
+    toast('Скин загружен в облако Supabase!');
+  } catch (err) { toast(err.message || 'Ошибка загрузки скина'); }
+};
+
+const _origCapeUpload = handleCapeUpload;
+handleCapeUpload = async function(e){
+  if (!CLOUD_ON) return _origCapeUpload(e);
+  const f = e.target.files[0]; if (!f || f.type !== 'image/png'){ toast('Нужен PNG'); return; }
+  try {
+    await window.AxelCloud.uploadCosmetic('cape', f);
+    await refreshCloudUi();
+    toast('Плащ загружен в облако Supabase!');
+  } catch (err) { toast(err.message || 'Ошибка загрузки плаща'); }
+};
+
+const _origSetAppStatus = setAppStatus;
+setAppStatus = async function(id, status){
+  if (!CLOUD_ON) return _origSetAppStatus(id, status);
+  const app = loadApps().find(x => x.id === id);
+  if (!app || !app.uuid) return;
+  try {
+    await window.AxelCloud.setApplicationStatus(app.uuid, status);
+    await refreshCloudUi();
+    toast(`Статус заявки #${id} обновлён в облаке!`);
+  } catch (err) { toast(err.message || 'Ошибка обновления статуса'); }
+};
+
+const _origSendAdminChat = sendAdminChatMsg;
+sendAdminChatMsg = async function(id){
+  if (!CLOUD_ON) return _origSendAdminChat(id);
+  const inp = document.getElementById('adm-msg-' + id);
+  const text = (inp ? inp.value : '').trim();
+  const app = loadApps().find(x => x.id === id);
+  if (!text || !app || !app.uuid) return;
+  try {
+    await window.AxelCloud.sendMessage(app.uuid, 'admin', text);
+    inp.value = '';
+    await refreshCloudUi();
+    toast('Ответ отправлен игроку в реальном времени!');
+  } catch (err) { toast(err.message || 'Ошибка отправки'); }
+};
+
+const _origOpenAdmin = openAdmin;
+openAdmin = function(){
+  if (CLOUD_ON && window.AxelCloud.isAdmin()){
+    adminUnlocked = true;
+  }
+  return _origOpenAdmin();
+};
+
+const _origSubmitSupport = submitSupport;
+submitSupport = async function(e){
+  if (!CLOUD_ON) return _origSubmitSupport(e);
+  e.preventDefault();
+  const nick = document.getElementById('supNick').value.trim();
+  const contact = document.getElementById('supContact').value.trim();
+  const topic = document.getElementById('supTopic').value;
+  const msg = document.getElementById('supMsg').value.trim();
+  try {
+    await window.AxelCloud.submitTicket({ nick, contact, topic, message: msg });
+    sendToFormSubmit({ _subject: `[AXEL Поддержка] ${topic} — ${nick}`, _template: 'table', _captcha: 'false', Ник: nick, Контакт: contact, Тема: topic, Сообщение: msg });
+    document.getElementById('supportForm').reset();
+    await refreshCloudUi();
+    setSupportTab('history');
+    toast('Обращение сохранено в Supabase!');
+  } catch (err) { toast(err.message || 'Ошибка отправки'); }
+};
+
+// Also allow Login mode to show email label cleanly when Supabase is on
+const _origSetAuthMode = setAuthMode;
+setAuthMode = function(mode){
+  _origSetAuthMode(mode);
+  if (CLOUD_ON){
+    document.getElementById('authEmailField').style.display = 'block';
+    document.getElementById('authEmail').required = true;
+    document.getElementById('authNick').required = mode === 'register';
+  }
+};
+
+bootCloud();
+
+/* Snowfall */
+const sc=document.getElementById('snowCanvas'),sctx=sc.getContext('2d');
+let snowOn=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,flakes=[],raf=null;
+function resizeSnow(){sc.width=innerWidth;sc.height=innerHeight;flakes=Array.from({length:Math.min(90,Math.max(38,innerWidth/16))},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*2.3+.8,vy:Math.random()*.8+.3,vx:Math.random()*.4-.2,w:Math.random()*6.28,a:Math.random()*.5+.25}))}
+function tickSnow(){sctx.clearRect(0,0,sc.width,sc.height);if(!snowOn){raf=null;return}for(const f of flakes){f.w+=.015;f.x+=f.vx+Math.sin(f.w)*.25;f.y+=f.vy;if(f.y>sc.height+5){f.y=-5;f.x=Math.random()*sc.width}if(f.x>sc.width+5)f.x=-5;if(f.x<-5)f.x=sc.width+5;sctx.beginPath();sctx.arc(f.x,f.y,f.r,0,6.28);sctx.fillStyle=`rgba(238,247,255,${f.a})`;sctx.fill()}raf=requestAnimationFrame(tickSnow)}
+function toggleSnow(){snowOn=!snowOn;document.getElementById('snowToggle').classList.toggle('off',!snowOn);if(snowOn&&!raf)tickSnow();if(!snowOn)sctx.clearRect(0,0,sc.width,sc.height)}
+addEventListener('resize',resizeSnow);resizeSnow();if(snowOn)tickSnow();
+
+/* Scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+renderCatTabs();renderMods();updateNavAuth();saveTickets(loadTickets());
+</script>
+</body>
+</html>
